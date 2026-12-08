@@ -1,0 +1,4195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeXType — Luyện gõ LaTeX toán học</title>
+  <meta name="description" content="Ứng dụng luyện gõ công thức toán LaTeX kết hợp lặp lại ngắt quãng theo phương pháp Anki SM-2." />
+  <meta property="og:title" content="TeXType — Luyện gõ LaTeX toán học" />
+  <meta property="og:description" content="Ứng dụng luyện gõ công thức toán LaTeX kết hợp lặp lại ngắt quãng theo phương pháp Anki SM-2." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --surface-subtle: #f2f4f3;
+      --ink: #181c1d;
+      --ink-muted: #586366;
+      --border: #dfe4e2;
+      --border-strong: #c2cbc8;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --ok: #0f766e;
+      --ok-soft: rgba(15, 118, 110, 0.07);
+      --err: #b42318;
+      --err-soft: rgba(180, 35, 24, 0.06);
+      --ring: #0f766e;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-mono: "SFMono-Regular", "JetBrains Mono", "Cascadia Mono", "Consolas", "Liberation Mono", ui-monospace, monospace;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111516;
+        --surface: #181d1f;
+        --surface-subtle: #1f2628;
+        --ink: #edf1f0;
+        --ink-muted: #98a4a7;
+        --border: #293235;
+        --border-strong: #3d494d;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+        --accent-ink: #081e1c;
+        --accent-soft: rgba(45, 212, 191, 0.11);
+        --ok: #2dd4bf;
+        --ok-soft: rgba(45, 212, 191, 0.09);
+        --err: #f97066;
+        --err-soft: rgba(249, 112, 102, 0.1);
+        --ring: #2dd4bf;
+      }
+      body {
+        letter-spacing: 0.008em;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header — strict 1-row, 3-zone contract */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .brand-accent {
+      color: var(--accent);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      height: 100%;
+    }
+
+    .tab-btn {
+      position: relative;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      background: none;
+      border: 0;
+      padding: 0 2px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .counts {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .count-item strong {
+      font-weight: 600;
+      color: var(--ink);
+      margin-left: 3px;
+    }
+
+    .count-item.is-accent strong {
+      color: var(--accent);
+    }
+
+    .count-short {
+      display: none;
+    }
+
+    .sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    main.is-ide {
+      max-width: 1440px;
+      padding: 14px 20px 32px;
+    }
+
+    .topbar.is-ide .topbar-inner {
+      max-width: 1440px;
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    /* Study view — math notebook focal column */
+    .study-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .study-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      min-height: 44px;
+    }
+
+    .study-meta-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phase-label {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .formula-stage {
+      padding: 44px 16px 36px;
+      min-height: 176px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .formula-target {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      text-align: center;
+      padding: 6px 0;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      color: var(--ink);
+    }
+
+    .formula-target .katex-display {
+      margin: 0;
+    }
+
+    .learn-guide {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px 18px;
+      padding-top: 6px;
+      font-size: 0.9375rem;
+    }
+
+    .learn-name {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    .hint-reveal {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+
+    .hint-reveal strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Input & live preview area */
+    .input-section {
+      padding-top: 24px;
+    }
+
+    .input-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .input-label-row label {
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .tex-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      transition: border-color 150ms var(--ease);
+    }
+
+    .tex-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .tex-input:disabled {
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      cursor: default;
+    }
+
+    .tex-input.is-correct {
+      border-color: var(--ok);
+    }
+
+    .tex-input.is-wrong {
+      border-color: var(--err);
+    }
+
+    .preview-area {
+      margin-top: 14px;
+      min-height: 76px;
+      padding: 14px 16px;
+      border-top: 1px dashed var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .preview-math {
+      font-size: 1.25rem;
+      color: var(--ink);
+      max-width: 100%;
+    }
+
+    .preview-math .katex-display {
+      margin: 0;
+    }
+
+    .preview-placeholder {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .preview-err {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    .study-actions-pre {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--accent-ink);
+    }
+
+    .btn-quiet {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+      padding: 6px 10px;
+      min-height: 36px;
+    }
+
+    .btn-quiet:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      color: var(--err);
+      border-color: var(--border-strong);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .btn-danger-solid {
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-danger-solid:hover:not(:disabled) {
+      opacity: 0.92;
+      background: var(--err);
+      border-color: var(--err);
+      color: #ffffff;
+    }
+
+    .kbd {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.2;
+      padding: 1px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary .kbd {
+      color: var(--accent-ink);
+      border-color: currentColor;
+      background: transparent;
+      opacity: 0.85;
+    }
+
+    /* Feedback section */
+    .feedback-area {
+      margin-top: 22px;
+    }
+
+    .feedback-status {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .status-heading {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .status-heading.is-ok {
+      color: var(--ok);
+    }
+
+    .status-heading.is-err {
+      color: var(--err);
+    }
+
+    .status-sub {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .correction-grid {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      margin-bottom: 18px;
+    }
+
+    .correction-row {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 10px 16px;
+      align-items: center;
+    }
+
+    .correction-row + .correction-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .correction-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .correction-label.is-err {
+      color: var(--err);
+    }
+
+    .correction-label.is-key {
+      color: var(--accent);
+    }
+
+    .correction-body {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      min-width: 0;
+    }
+
+    .correction-render {
+      font-size: 1.05rem;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .correction-render .katex-display {
+      margin: 0;
+    }
+
+    /* Rating buttons */
+    .rating-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rate-btn {
+      flex: 1 1 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .rate-btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .rate-btn.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .rate-btn.is-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .rate-btn.is-again {
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .rate-btn.is-again:hover {
+      background: var(--err-soft);
+    }
+
+    .rate-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .rate-ivl {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rate-btn.is-primary .rate-ivl {
+      color: var(--accent-ink);
+      opacity: 0.88;
+    }
+
+    .rate-btn.is-primary .kbd {
+      color: var(--accent-ink);
+      border-color: currentColor;
+      background: transparent;
+      opacity: 0.85;
+    }
+
+    .rating-hint {
+      margin-top: 10px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    /* Empty queue state */
+    .empty-state {
+      max-width: 520px;
+      margin: 48px auto 0;
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .empty-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .empty-next {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-meta {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section headings (Cards & Data tabs) */
+    .section-block + .section-block {
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-block.no-top-rule {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin: 0 0 20px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    /* Add Card Form */
+    .add-form {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 14px 16px;
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .field input, .field select {
+      min-height: 40px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      font-size: 0.9375rem;
+    }
+
+    .field input.is-mono {
+      font-family: var(--font-mono);
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-preview-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      min-height: 64px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow-x: auto;
+    }
+
+    .form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .form-msg {
+      font-size: 0.875rem;
+      min-height: 20px;
+    }
+
+    .form-msg.is-err {
+      color: var(--err);
+    }
+
+    .form-msg.is-ok {
+      color: var(--ok);
+    }
+
+    /* Card List */
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .list-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-input, .filter-select {
+      min-height: 36px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .filter-input {
+      width: 220px;
+    }
+
+    .list-count {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    table.cards-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cards-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .cards-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .cards-table th:first-child,
+    .cards-table td:first-child {
+      padding-left: 0;
+    }
+
+    .cards-table th:last-child,
+    .cards-table td:last-child {
+      padding-right: 0;
+      text-align: right;
+    }
+
+    .card-name-cell {
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .card-tex-cell {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      max-width: 280px;
+      overflow-wrap: anywhere;
+    }
+
+    .card-formula-cell {
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .state-text {
+      white-space: nowrap;
+      color: var(--ink-muted);
+    }
+
+    .state-text.is-learn {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .state-text.is-review {
+      color: var(--ink);
+    }
+
+    .btn-del {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 0.8125rem;
+    }
+
+    /* Data Tab */
+    .stats-rows {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-row {
+      display: grid;
+    }
+
+    .stats-row.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stats-row.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-cell {
+      padding: 20px 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-cell:first-child {
+      padding-left: 0;
+    }
+
+    .stat-cell:last-child {
+      border-right: 0;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.875rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .stat-value.is-accent {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .data-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .confirm-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--err);
+      border-radius: var(--radius);
+      background: var(--err-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .confirm-box[hidden] {
+      display: none;
+    }
+
+    .confirm-text {
+      font-size: 0.875rem;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .confirm-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .data-msg {
+      margin-top: 14px;
+      font-size: 0.875rem;
+      min-height: 20px;
+    }
+
+    .data-msg.is-ok {
+      color: var(--ok);
+    }
+
+    .data-msg.is-err {
+      color: var(--err);
+    }
+
+    .katex-error-banner {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      padding: 12px 16px;
+      border: 1px solid var(--err);
+      border-radius: var(--radius);
+      background: var(--err-soft);
+      color: var(--err);
+      font-size: 0.875rem;
+    }
+
+    /* Writing Mode — Overleaf-style Side-by-Side LaTeX IDE */
+    .ide-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ide-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ide-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 360px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ide-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .write-select {
+      flex: 1 1 260px;
+      min-width: 0;
+      min-height: 36px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .write-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      min-height: 30px;
+      padding: 4px 10px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .write-status-text {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Two-pane Overleaf workspace */
+    .ide-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      height: calc(100vh - 156px);
+      min-height: 580px;
+      max-height: 860px;
+    }
+
+    .ide-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .ide-pane-code {
+      border-right: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .ide-pane-pdf {
+      background: #e3e7ea;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .ide-pane-pdf {
+        background: #1c2225;
+      }
+    }
+
+    .ide-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      min-height: 46px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .ide-pane-head-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ide-filename {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .ide-mismatch {
+      font-size: 0.75rem;
+      color: var(--err);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ide-mismatch.is-ok {
+      color: var(--ok);
+    }
+
+    .btn-ide {
+      min-height: 32px;
+      padding: 4px 12px;
+      font-size: 0.8125rem;
+    }
+
+    .btn-ide-icon {
+      min-height: 30px;
+      min-width: 30px;
+      padding: 2px 8px;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .auto-toggle input {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .zoom-readout {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      min-width: 38px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Reference diff drawer inside left code pane */
+    .ref-drawer {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+      max-height: 36%;
+      overflow: auto;
+    }
+
+    .ref-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--surface-subtle);
+    }
+
+    .source-diff {
+      margin: 0;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .diff-ok {
+      color: var(--ink);
+    }
+
+    .diff-err {
+      color: var(--err);
+      background: var(--err-soft);
+      text-decoration: underline;
+      text-decoration-color: var(--err);
+    }
+
+    .diff-caret {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .diff-rest {
+      color: var(--ink-muted);
+    }
+
+    /* Line-numbered Overleaf code editor */
+    .code-editor-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+      background: var(--surface);
+      position: relative;
+    }
+
+    .code-gutter {
+      width: 42px;
+      padding: 14px 8px 14px 0;
+      background: var(--surface-subtle);
+      border-right: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      white-space: pre;
+    }
+
+    .write-editor {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 220px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      background: var(--surface);
+      color: var(--ink);
+      border: 0;
+      resize: none;
+      outline: none;
+      tab-size: 2;
+      white-space: pre-wrap;
+      overflow: auto;
+    }
+
+    .write-editor:focus {
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .ide-code-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .write-feedback-bar {
+      padding: 8px 12px;
+      font-size: 0.8125rem;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .write-feedback-bar.is-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .write-feedback-bar.is-err {
+      background: var(--err-soft);
+      color: var(--err);
+    }
+
+    /* Overleaf White Compiled PDF Viewer */
+    .pdf-stage {
+      flex: 1 1 auto;
+      overflow: auto;
+      padding: 24px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pdf-page {
+      width: 100%;
+      max-width: 612px;
+      min-height: 640px;
+      background: #ffffff;
+      color: #111111;
+      padding: 48px 52px 44px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      font-family: "Latin Modern Roman", "STIX Two Text", "Times New Roman", "Liberation Serif", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      display: flex;
+      flex-direction: column;
+      transform-origin: top center;
+      transition: transform 150ms var(--ease);
+    }
+
+    .pdf-doc-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #d9dee2;
+    }
+
+    .pdf-doc-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 6px;
+      color: #111111;
+    }
+
+    .pdf-doc-authors {
+      font-size: 0.94rem;
+      color: #222629;
+      margin: 0 0 2px;
+    }
+
+    .pdf-doc-venue {
+      font-size: 0.82rem;
+      color: #525b62;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .pdf-doc-body {
+      flex: 1 1 auto;
+      color: #111111;
+    }
+
+    .pdf-doc-body .katex {
+      color: #111111;
+    }
+
+    .pdf-doc-body .paper-h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #111111;
+    }
+
+    .pdf-doc-body .paper-h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #111111;
+    }
+
+    .pdf-doc-body .paper-p {
+      margin: 0 0 11px;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .pdf-doc-body .paper-para-head {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .pdf-doc-body .paper-thm {
+      margin: 12px 0;
+    }
+
+    .pdf-doc-body .paper-thm-head {
+      font-weight: 700;
+      font-style: normal;
+      margin-right: 4px;
+    }
+
+    .pdf-doc-body .paper-thm-body {
+      font-style: italic;
+    }
+
+    .pdf-doc-body .paper-proof {
+      margin: 12px 0;
+    }
+
+    .pdf-doc-body .paper-proof-head {
+      font-style: italic;
+      margin-right: 6px;
+    }
+
+    .pdf-doc-body .paper-qed {
+      float: right;
+      font-style: normal;
+      color: #333333;
+    }
+
+    .pdf-doc-body .paper-eq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .pdf-doc-body .paper-eq-math {
+      flex: 1 1 auto;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .pdf-doc-body .paper-eq-math .katex-display {
+      margin: 0;
+    }
+
+    .pdf-doc-body .paper-eq-num {
+      flex-shrink: 0;
+      font-size: 0.92rem;
+      color: #222629;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-doc-body .paper-tt {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+    }
+
+    .pdf-doc-body .paper-cite {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-empty-note {
+      color: #6b7280;
+      font-style: italic;
+      font-size: 0.92rem;
+      margin: 12px 0 0;
+    }
+
+    .pdf-page-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #4b5563;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Academic LaTeX notes strip below the IDE */
+    .write-notes {
+      margin-top: 4px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .write-notes-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .write-notes-title {
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .write-citation {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .write-citation strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .write-notes-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .write-notes-list strong {
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 960px) {
+      .ide-split {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .ide-pane-code {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-strong);
+      }
+
+      .ref-drawer {
+        max-height: 220px;
+      }
+
+      .write-editor {
+        min-height: 200px;
+      }
+
+      .pdf-stage {
+        padding: 16px 12px 24px;
+      }
+
+      .pdf-page {
+        min-height: 360px;
+        padding: 28px 22px 24px;
+      }
+
+      .write-notes-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 0 14px;
+        gap: 12px;
+        height: 54px;
+      }
+
+      .brand {
+        font-size: 1.1rem;
+      }
+
+      .tabs {
+        gap: 14px;
+      }
+
+      .tab-btn {
+        font-size: 0.875rem;
+      }
+
+      .counts {
+        font-size: 0.75rem;
+        gap: 6px;
+      }
+
+      .count-label-hide {
+        display: none;
+      }
+
+      main {
+        padding: 22px 16px 56px;
+      }
+
+      .formula-stage {
+        padding: 28px 8px 24px;
+        min-height: 140px;
+      }
+
+      .correction-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .add-form {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row.cols-4,
+      .stats-row.cols-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats-row .stat-cell {
+        padding: 16px 12px;
+        border-right: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+      }
+
+      .stats-row .stat-cell:first-child {
+        padding-left: 12px;
+      }
+
+      .stats-row.cols-4 .stat-cell:nth-child(1),
+      .stats-row.cols-4 .stat-cell:nth-child(2) {
+        border-top: 0;
+      }
+
+      .stats-row.cols-3 {
+        border-top: 0;
+      }
+
+      .stats-row.cols-3 .stat-cell:last-child {
+        grid-column: 1 / -1;
+        border-right: 0;
+      }
+
+      .stats-row .stat-cell:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .filter-input {
+        width: 100%;
+      }
+
+      .list-filters {
+        width: 100%;
+      }
+
+      .btn, .rate-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        padding: 0 10px;
+        gap: 8px;
+      }
+
+      .brand {
+        font-size: 0.98rem;
+      }
+
+      .tabs {
+        gap: 10px;
+      }
+
+      .tab-btn {
+        font-size: 0.8125rem;
+      }
+
+      .count-full {
+        display: none;
+      }
+
+      .count-short {
+        display: inline;
+      }
+
+      .counts {
+        font-size: 0.72rem;
+        gap: 4px;
+      }
+
+      .paper-sheet {
+        padding: 18px 16px;
+        font-size: 0.97rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brand-home" aria-label="TeXType — Về màn hình học">
+        TeX<span class="brand-accent">Type</span>
+      </button>
+
+      <nav class="tabs" role="tablist" aria-label="Điều hướng chính">
+        <button type="button" class="tab-btn" role="tab" id="tab-study" aria-controls="panel-study" aria-selected="true" data-tab="study">Học</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-write" aria-controls="panel-write" aria-selected="false" data-tab="write">Viết</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-cards" aria-controls="panel-cards" aria-selected="false" data-tab="cards">Thẻ</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" data-tab="data">Dữ liệu</button>
+      </nav>
+
+      <div class="counts" aria-label="Số thẻ theo trạng thái">
+        <span class="count-item is-accent" title="Thẻ mới hôm nay"><span class="count-full">Mới</span><span class="count-short">Mới</span><strong id="cnt-new">0</strong></span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="count-item" title="Thẻ đang học"><span class="count-full">Đang học</span><span class="count-short">Học</span><strong id="cnt-learn">0</strong></span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="count-item" title="Thẻ cần ôn hôm nay"><span class="count-full">Cần ôn</span><span class="count-short">Ôn</span><strong id="cnt-review">0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="katex-warning" class="katex-error-banner" hidden>
+      Không thể tải thư viện KaTeX từ CDN. Hãy kiểm tra kết nối mạng để hiển thị và chấm điểm công thức toán.
+    </div>
+
+    <!-- TAB: HỌC -->
+    <section id="panel-study" class="panel" role="tabpanel" aria-labelledby="tab-study">
+      <div id="study-active" class="study-wrap" hidden>
+        <div class="study-meta">
+          <div class="study-meta-text">
+            <span id="study-phase" class="phase-label">Học mới</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="study-level">Cấp 1</span>
+          </div>
+          <button type="button" id="btn-hint" class="btn btn-quiet" hidden>Gợi ý</button>
+        </div>
+
+        <div class="formula-stage">
+          <div id="target-formula" class="formula-target" aria-label="Công thức mục tiêu"></div>
+
+          <div id="learn-guide" class="learn-guide" hidden>
+            <span id="learn-name" class="learn-name"></span>
+            <code id="learn-tex" class="code-inline"></code>
+          </div>
+
+          <div id="hint-reveal" class="hint-reveal" hidden>
+            Tên công thức: <strong id="hint-name"></strong>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <div class="input-label-row">
+            <label for="tex-input">Nhập mã LaTeX</label>
+            <span><span class="kbd">Enter</span> nộp · <span class="kbd">Esc</span> bỏ qua</span>
+          </div>
+
+          <input
+            id="tex-input"
+            class="tex-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Ví dụ: \frac{a}{b}"
+          />
+
+          <div id="live-preview" class="preview-area" aria-live="polite" aria-label="Xem trước công thức đang gõ">
+            <span class="preview-placeholder">Xem trước công thức</span>
+          </div>
+
+          <div id="pre-grade-actions" class="study-actions-pre">
+            <button type="button" id="btn-giveup" class="btn btn-quiet">Bỏ qua (Esc)</button>
+            <button type="button" id="btn-submit" class="btn btn-primary">Kiểm tra <span class="kbd">Enter</span></button>
+          </div>
+        </div>
+
+        <div id="feedback-area" class="feedback-area" hidden>
+          <div class="feedback-status">
+            <h2 id="feedback-title" class="status-heading"></h2>
+            <span id="feedback-sub" class="status-sub"></span>
+          </div>
+
+          <div id="correction-grid" class="correction-grid" hidden>
+            <div class="correction-row">
+              <span class="correction-label is-err">Confusion:</span>
+              <div class="correction-body">
+                <code id="confusion-raw" class="code-inline"></code>
+                <div id="confusion-render" class="correction-render"></div>
+              </div>
+            </div>
+            <div class="correction-row">
+              <span class="correction-label is-key">Key point:</span>
+              <div class="correction-body">
+                <code id="keypoint-tex" class="code-inline"></code>
+                <span id="keypoint-name"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="rating-bar" class="rating-bar" role="group" aria-label="Đánh giá mức độ ghi nhớ"></div>
+          <div id="rating-hint" class="rating-hint"></div>
+        </div>
+      </div>
+
+      <div id="study-empty" class="empty-state" hidden>
+        <h1 class="empty-title">Xong lượt hôm nay</h1>
+        <p id="empty-next" class="empty-next"></p>
+        <p id="empty-summary" class="empty-meta"></p>
+      </div>
+    </section>
+
+    <!-- TAB: VIẾT (GIAO DIỆN OVERLEAF SONG SONG) -->
+    <section id="panel-write" class="panel" role="tabpanel" aria-labelledby="tab-write" hidden>
+      <div class="ide-shell">
+        <div class="ide-topbar">
+          <div class="ide-topbar-left">
+            <label for="write-select" class="sr-only">Chọn đoạn trích bài báo khoa học</label>
+            <select id="write-select" class="write-select"></select>
+
+            <div class="mode-switch" role="group" aria-label="Chế độ luyện viết">
+              <button type="button" id="write-mode-copy" class="mode-btn" aria-pressed="true">Chép theo mẫu</button>
+              <button type="button" id="write-mode-recall" class="mode-btn" aria-pressed="false">Tự gõ lại</button>
+            </div>
+          </div>
+
+          <div class="ide-topbar-right">
+            <span id="write-status" class="write-status-text"></span>
+            <button type="button" id="btn-write-next" class="btn btn-primary btn-ide" hidden>Đoạn tiếp theo</button>
+          </div>
+        </div>
+
+        <div class="ide-split">
+          <!-- LEFT PANE: LaTeX Source Editor -->
+          <div class="ide-pane ide-pane-code">
+            <div class="ide-pane-head">
+              <div class="ide-pane-head-group">
+                <span id="ide-filename" class="ide-filename">main.tex</span>
+                <span id="write-mismatch-hint" class="ide-mismatch"></span>
+              </div>
+              <div class="ide-pane-head-group">
+                <button type="button" id="btn-write-peek" class="btn btn-quiet btn-ide" hidden>Hiện mã mẫu</button>
+                <button type="button" id="btn-write-reset" class="btn btn-quiet btn-ide">Làm lại</button>
+              </div>
+            </div>
+
+            <div id="write-source-block" class="ref-drawer">
+              <div class="ref-drawer-head">
+                <span>Mã mẫu đối chiếu trực tiếp</span>
+                <span id="write-metrics">0 / 0 ký tự · Chính xác 100%</span>
+              </div>
+              <pre id="write-source-diff" class="source-diff" aria-label="Mã LaTeX gốc cần chép"></pre>
+            </div>
+
+            <div class="code-editor-wrap">
+              <div id="code-gutter" class="code-gutter" aria-hidden="true">1</div>
+              <label for="write-editor" class="sr-only">Trình soạn thảo mã LaTeX</label>
+              <textarea
+                id="write-editor"
+                class="write-editor"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Gõ mã LaTeX bài báo tại đây (ví dụ: \subsection{...})..."
+              ></textarea>
+            </div>
+
+            <div id="write-feedback" class="write-feedback-bar" hidden aria-live="polite"></div>
+
+            <div class="ide-code-foot">
+              <span id="ide-cursor-pos">Dòng 1, Cột 1</span>
+              <span>Ctrl+Enter để biên dịch &amp; kiểm tra</span>
+            </div>
+          </div>
+
+          <!-- RIGHT PANE: White Compiled LaTeX PDF Viewer -->
+          <div class="ide-pane ide-pane-pdf">
+            <div class="ide-pane-head">
+              <div class="ide-pane-head-group">
+                <button type="button" id="btn-write-check" class="btn btn-primary btn-ide">
+                  Biên dịch <span class="kbd">Ctrl+Enter</span>
+                </button>
+                <label class="auto-toggle">
+                  <input type="checkbox" id="write-auto-compile" checked />
+                  <span>Tự động</span>
+                </label>
+              </div>
+
+              <div class="ide-pane-head-group">
+                <div class="mode-switch" role="group" aria-label="Chọn bản xem PDF">
+                  <button type="button" id="pdf-view-user" class="mode-btn" aria-pressed="false">Bài của bạn</button>
+                  <button type="button" id="pdf-view-ref" class="mode-btn" aria-pressed="true">Bài mẫu</button>
+                </div>
+
+                <button type="button" id="btn-zoom-out" class="btn btn-quiet btn-ide-icon" aria-label="Thu nhỏ trang PDF">−</button>
+                <span id="pdf-zoom-label" class="zoom-readout">100%</span>
+                <button type="button" id="btn-zoom-in" class="btn btn-quiet btn-ide-icon" aria-label="Phóng to trang PDF">+</button>
+              </div>
+            </div>
+
+            <div class="pdf-stage">
+              <article id="pdf-page" class="pdf-page" aria-label="Bản biên dịch LaTeX PDF" aria-live="polite">
+                <header class="pdf-doc-header">
+                  <h1 id="pdf-doc-title" class="pdf-doc-title"></h1>
+                  <p id="pdf-doc-authors" class="pdf-doc-authors"></p>
+                  <p id="pdf-doc-venue" class="pdf-doc-venue"></p>
+                </header>
+                <div id="write-pdf-body" class="pdf-doc-body"></div>
+                <footer class="pdf-page-footer">1</footer>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <section class="write-notes" aria-labelledby="write-notes-heading">
+          <div class="write-notes-head">
+            <h2 id="write-notes-heading" class="write-notes-title">Chú giải cách viết LaTeX học thuật</h2>
+            <div id="write-citation" class="write-citation"></div>
+          </div>
+          <ul id="write-notes-list" class="write-notes-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB: THẺ -->
+    <section id="panel-cards" class="panel" role="tabpanel" aria-labelledby="tab-cards" hidden>
+      <div class="section-block">
+        <h1 class="section-title">Thêm thẻ tùy chỉnh</h1>
+        <p class="section-desc">Tạo công thức riêng để đưa vào lịch ôn tập. Mã LaTeX được kiểm tra trực tiếp bằng KaTeX.</p>
+
+        <form id="add-card-form" class="add-form" novalidate>
+          <div class="field">
+            <label for="new-card-name">Tên thẻ</label>
+            <input id="new-card-name" type="text" placeholder="Ví dụ: Tích phân bất định" required />
+          </div>
+
+          <div class="field">
+            <label for="new-card-lv">Cấp độ</label>
+            <select id="new-card-lv">
+              <option value="1">Cấp 1</option>
+              <option value="2">Cấp 2</option>
+              <option value="3">Cấp 3</option>
+              <option value="4">Cấp 4</option>
+              <option value="5">Cấp 5</option>
+              <option value="6">Cấp 6</option>
+              <option value="7">Cấp 7</option>
+            </select>
+          </div>
+
+          <div class="field is-full">
+            <label for="new-card-tex">Mã LaTeX</label>
+            <input
+              id="new-card-tex"
+              class="is-mono"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Ví dụ: \int f(x)\,dx"
+              required
+            />
+          </div>
+
+          <div class="form-preview-row" id="new-card-preview" aria-live="polite">
+            <span class="preview-placeholder">Xem trước công thức mới</span>
+          </div>
+
+          <div class="form-footer">
+            <div id="add-card-msg" class="form-msg" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Thêm thẻ</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title">Danh sách thẻ</h2>
+        <div class="list-toolbar">
+          <div class="list-filters">
+            <label for="cards-search" class="sr-only">Tìm thẻ theo tên hoặc mã LaTeX</label>
+            <input id="cards-search" class="filter-input" type="search" placeholder="Tìm theo tên hoặc LaTeX..." />
+            <label for="cards-filter-state" class="sr-only">Lọc theo trạng thái</label>
+            <select id="cards-filter-state" class="filter-select">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="new">Mới</option>
+              <option value="learn">Đang học</option>
+              <option value="review">Đang ôn</option>
+            </select>
+            <label for="cards-filter-lv" class="sr-only">Lọc theo cấp độ</label>
+            <select id="cards-filter-lv" class="filter-select">
+              <option value="all">Tất cả cấp độ</option>
+              <option value="1">Cấp 1</option>
+              <option value="2">Cấp 2</option>
+              <option value="3">Cấp 3</option>
+              <option value="4">Cấp 4</option>
+              <option value="5">Cấp 5</option>
+              <option value="6">Cấp 6</option>
+              <option value="7">Cấp 7</option>
+            </select>
+          </div>
+          <span id="cards-list-count" class="list-count"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cards-table">
+            <thead>
+              <tr>
+                <th>Cấp</th>
+                <th>Tên</th>
+                <th>Công thức</th>
+                <th>LaTeX</th>
+                <th>Trạng thái</th>
+                <th>Khoảng cách</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="cards-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: DỮ LIỆU -->
+    <section id="panel-data" class="panel" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <div class="section-block">
+        <h1 class="section-title">Thống kê học tập</h1>
+        <p class="section-desc">Toàn bộ tiến độ được lưu trực tiếp trên trình duyệt của bạn.</p>
+
+        <div class="stats-rows" aria-label="Thống kê thẻ và tiến độ">
+          <div class="stats-row cols-4">
+            <div class="stat-cell">
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Tổng số thẻ</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" id="stat-new">0</div>
+              <div class="stat-label">Mới</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" id="stat-learning">0</div>
+              <div class="stat-label">Đang học</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value" id="stat-reviewing">0</div>
+              <div class="stat-label">Đang ôn</div>
+            </div>
+          </div>
+          <div class="stats-row cols-3">
+            <div class="stat-cell">
+              <div class="stat-value is-accent" id="stat-mature">0</div>
+              <div class="stat-label">Thành thạo (≥ 21 ngày)</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value is-accent" id="stat-today">0</div>
+              <div class="stat-label">Lượt ôn hôm nay</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-value is-accent" id="stat-streak">0</div>
+              <div class="stat-label">Chuỗi ngày liên tiếp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block no-top-rule">
+        <h2 class="section-title">Sao lưu và khôi phục</h2>
+        <p class="section-desc">Xuất dữ liệu ra tệp JSON để sao lưu hoặc nhập lại trên thiết bị khác.</p>
+
+        <div class="data-actions">
+          <button type="button" id="btn-export" class="btn">Xuất JSON</button>
+          <button type="button" id="btn-import" class="btn">Nhập JSON</button>
+          <input id="import-file" type="file" accept=".json,application/json" hidden />
+          <button type="button" id="btn-reset" class="btn btn-danger">Đặt lại dữ liệu</button>
+        </div>
+
+        <div id="reset-confirm" class="confirm-box" hidden role="alertdialog" aria-labelledby="reset-confirm-text">
+          <p id="reset-confirm-text" class="confirm-text">
+            Xóa toàn bộ tiến độ học và các thẻ tùy chỉnh? Hành động này không thể hoàn tác.
+          </p>
+          <div class="confirm-btns">
+            <button type="button" id="btn-reset-cancel" class="btn">Hủy</button>
+            <button type="button" id="btn-reset-confirm" class="btn btn-danger-solid">Xác nhận đặt lại</button>
+          </div>
+        </div>
+
+        <div id="data-msg" class="data-msg" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'texttype-v1';
+      const LEARNING_STEPS = [1, 10]; // minutes
+      const GRADUATING_IVL = 1; // day
+      const EASY_IVL = 4; // days
+      const NEW_PER_DAY = 10;
+      const MIN_MS = 60 * 1000;
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const LEARN_AHEAD_MS = 20 * MIN_MS;
+
+      const SEED_RAW = String.raw`
+1|Lũy thừa|x^{2}
+1|Chỉ số dưới|a_{n}
+1|Phân số|\frac{a}{b}
+1|Căn bậc hai|\sqrt{x}
+1|Căn bậc n|\sqrt[n]{x}
+1|Ngoặc co giãn|\left( \frac{a}{b} \right)
+2|alpha|\alpha
+2|beta|\beta
+2|gamma|\gamma
+2|delta|\delta
+2|epsilon|\varepsilon
+2|theta|\theta
+2|lambda|\lambda
+2|mu|\mu
+2|pi|\pi
+2|sigma|\sigma
+2|phi|\varphi
+2|omega|\omega
+2|Delta hoa|\Delta
+2|Sigma hoa|\Sigma
+2|Omega hoa|\Omega
+3|Nhỏ hơn hoặc bằng|a \leq b
+3|Lớn hơn hoặc bằng|a \geq b
+3|Khác|a \neq b
+3|Xấp xỉ|a \approx b
+3|Thuộc|x \in A
+3|Tập con|A \subseteq B
+3|Hợp|A \cup B
+3|Giao|A \cap B
+3|Với mọi|\forall x
+3|Tồn tại|\exists x
+3|Suy ra|P \Rightarrow Q
+3|Tương đương|P \iff Q
+3|Và, hoặc|P \land Q \lor R
+3|Vô cùng|\infty
+4|Tổng sigma|\sum_{k=1}^{n} k^{2}
+4|Tích pi|\prod_{i=1}^{n} a_i
+4|Tích phân|\int_{0}^{1} x^{2}\,dx
+4|Giới hạn|\lim_{x \to 0} \frac{\sin x}{x}
+4|Đạo hàm riêng|\frac{\partial f}{\partial x}
+4|Gradient|\nabla f
+5|Tập số thực|\mathbb{R}
+5|Tập số nguyên|\mathbb{Z}
+5|O lớn|\mathcal{O}(n \log n)
+5|Vectơ đậm|\mathbf{v}
+5|Gạch ngang trên|\overline{AB}
+5|Mũ vectơ|\vec{v}
+6|Ma trận 2x2|\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+6|Hàm từng khúc|f(x)=\begin{cases} x & x \ge 0 \\ -x & x<0 \end{cases}
+7|Công thức Euler|e^{i\pi}+1=0
+7|Định lý Bayes|P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}
+7|Nghiệm bậc hai|x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}
+7|Chuỗi Taylor|f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^{n}
+`;
+
+      function parseSeeds(raw) {
+        const lines = raw.trim().split(/\r?\n/);
+        const list = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const firstBar = line.indexOf('|');
+          const secondBar = line.indexOf('|', firstBar + 1);
+          if (firstBar === -1 || secondBar === -1) continue;
+          const lv = Number(line.slice(0, firstBar));
+          const name = line.slice(firstBar + 1, secondBar);
+          const tex = line.slice(secondBar + 1);
+          list.push({
+            id: 's' + list.length,
+            lv: lv,
+            name: name,
+            tex: tex
+          });
+        }
+        return list;
+      }
+
+      const SEEDS = parseSeeds(SEED_RAW);
+      const SEED_ID_SET = new Set(SEEDS.map(function (s) { return s.id; }));
+      const SEED_ORDER = new Map(SEEDS.map(function (s, idx) { return [s.id, idx]; }));
+
+      const PAPER_EXCERPTS = [
+        {
+          id: 'p_vaswani2017',
+          title: 'Attention Is All You Need',
+          authors: 'Vaswani et al.',
+          venue: 'NeurIPS 2017',
+          field: 'Học sâu',
+          tex: String.raw`\subsection{Scaled Dot-Product Attention}
+We compute the dot products of the query with all keys, divide each by $\sqrt{d_k}$, and apply a softmax function to obtain the weights on the values.
+\begin{equation}
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^{T}}{\sqrt{d_k}}\right)V.
+\label{eq:attention}
+\end{equation}
+In practice, we compute the attention function in~\eqref{eq:attention} on a set of queries simultaneously, packed together into a matrix $Q$.`,
+          notes: [
+            ['\\subsection{...}', 'Chia tiểu mục học thuật chuẩn mà không cần định dạng cỡ chữ thủ công.'],
+            ['\\mathrm{Attention}', 'Tên toán tử hay hàm nhiều chữ cái nên viết đứng (roman) thay vì chữ nghiêng toán học.'],
+            ['\\label{...} & \\eqref{...}', 'Gắn nhãn phương trình rồi tham chiếu tự động bằng \\eqref để luôn có ngoặc (1) và không bao giờ lệch số khi thêm công thức mới.'],
+            ['~\\eqref{...}', 'Dấu ngã (~) là khoảng trắng không ngắt dòng, tránh việc số phương trình (1) bị rớt trơ trọi sang đầu dòng mới.'],
+            ['Dấu chấm trong công thức', 'Phương trình kết thúc câu trong bài báo khoa học vẫn giữ dấu chấm (.) ngay cuối dòng toán.']
+          ]
+        },
+        {
+          id: 'p_shannon1948',
+          title: 'A Mathematical Theory of Communication',
+          authors: 'Claude E. Shannon',
+          venue: 'Bell System Tech. J., 1948',
+          field: 'Lý thuyết thông tin',
+          tex: String.raw`\begin{theorem}[Entropy of a Discrete Source]
+The only measure $H$ satisfying continuity, monotonicity, and grouping for probabilities $p_1, p_2, \dots, p_n$ is of the form
+\begin{equation}
+H = -K \sum_{i=1}^{n} p_i \log p_i,
+\label{eq:entropy}
+\end{equation}
+where $K$ is a positive constant.
+\end{theorem}
+The quantity~\eqref{eq:entropy} is called the \emph{entropy} of the set of probabilities $p_1, \dots, p_n$.`,
+          notes: [
+            ['\\begin{theorem}[...]', 'Môi trường định lý chuẩn trong bài báo toán: tiêu đề in đậm kèm tên định lý trong ngoặc vuông, nội dung tự động in nghiêng.'],
+            ['\\dots', 'Dùng lệnh \\dots thay vì gõ ba dấu chấm (...) để khoảng cách dấu chấm tuân thủ quy chuẩn xuất bản toán học.'],
+            ['\\log', 'Luôn dùng lệnh toán tử \\log (không gõ chữ log thường) để LaTeX in chữ đứng và căn khoảng trống hợp lý trước p_i.'],
+            ['\\emph{entropy}', 'Khi định nghĩa một thuật ngữ mới lần đầu trong văn bản học thuật, quy ước chuẩn là nhấn mạnh bằng \\emph{...}.']
+          ]
+        },
+        {
+          id: 'p_nash1950',
+          title: 'Equilibrium Points in N-Person Games',
+          authors: 'John F. Nash',
+          venue: 'PNAS, 1950',
+          field: 'Lý thuyết trò chơi',
+          tex: String.raw`\begin{theorem}[Existence of Equilibrium]
+Every finite $n$-person game has at least one equilibrium point $\mathbf{p}^{*} = (p_1^{*}, \dots, p_n^{*})$ such that for every player $i \in \{1, \dots, n\}$,
+\begin{equation}
+u_i(\mathbf{p}^{*}) = \max_{s_i \in S_i} u_i(s_i, \mathbf{p}_{-i}^{*}).
+\label{eq:nash}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The existence of a fixed point satisfying~\eqref{eq:nash} follows directly from Kakutani's fixed-point theorem~\cite{kakutani1941}.
+\end{proof}`,
+          notes: [
+            ['$n$-person game', 'Chỉ đặt biến toán học n trong dấu $, còn dấu gạch nối và chữ tiếng Anh đặt ngoài chế độ toán.'],
+            ['\\mathbf{p}^{*}', 'Vectơ chiến lược dùng chữ đậm đứng (\\mathbf) để phân biệt rõ với thành phần vô hướng p_i.'],
+            ['\\begin{proof}...\\end{proof}', 'Cặp môi trường chứng minh chuẩn AMS: mở đầu bằng Proof. in nghiêng và kết thúc bằng ký hiệu QED (□).'],
+            ['~\\cite{kakutani1941}', 'Luôn đặt khoảng trắng không ngắt dòng (~) trước \\cite để trích dẫn tài liệu tham khảo dính liền với từ đứng trước.']
+          ]
+        },
+        {
+          id: 'p_ioffe2015',
+          title: 'Batch Normalization: Accelerating Deep Network Training',
+          authors: 'Sergey Ioffe & Christian Szegedy',
+          venue: 'ICML 2015',
+          field: 'Học máy',
+          tex: String.raw`\subsection{Normalization via Mini-Batch Statistics}
+For a mini-batch $\mathcal{B} = \{x_1, \dots, x_m\}$, we compute the batch mean, variance, and normalized activations as
+\begin{align}
+\mu_{\mathcal{B}} &= \frac{1}{m}\sum_{i=1}^{m} x_i, \\
+\sigma_{\mathcal{B}}^{2} &= \frac{1}{m}\sum_{i=1}^{m} (x_i - \mu_{\mathcal{B}})^{2}, \\
+\hat{x}_i &= \frac{x_i - \mu_{\mathcal{B}}}{\sqrt{\sigma_{\mathcal{B}}^{2} + \varepsilon}}.
+\end{align}
+Here, $\varepsilon > 0$ is a small constant added to the mini-batch variance for numerical stability.`,
+          notes: [
+            ['\\begin{align}...\\end{align}', 'Môi trường căn thẳng nhiều dòng phương trình theo dấu bằng; dấu & đặt ngay trước dấu = và \\\\ dùng để xuống dòng.'],
+            ['\\mathcal{B}', 'Chữ thư pháp (calligraphic) thường dùng để ký hiệu tập hợp hoặc mini-batch trong các bài báo học máy.'],
+            ['\\varepsilon', 'Trong xuất bản toán và học máy, \\varepsilon được ưa chuộng hơn \\epsilon cho hằng số dương nhỏ.'],
+            ['\\hat{x}_i', 'Dấu mũ \\hat biểu thị đại lượng ước lượng hoặc đã chuẩn hóa, kết hợp mượt với chỉ số dưới _i.']
+          ]
+        },
+        {
+          id: 'p_einstein1905',
+          title: 'On the Electrodynamics of Moving Bodies',
+          authors: 'Albert Einstein',
+          venue: 'Annalen der Physik, 1905',
+          field: 'Vật lý lý thuyết',
+          tex: String.raw`\section{Transformation of Coordinates and Times}
+Let $v$ be the uniform velocity of the moving system along the $x$-axis, and define $\beta = (1 - v^{2}/c^{2})^{-1/2}$. The space-time coordinates transform according to
+\begin{align}
+t' &= \beta\left(t - \frac{vx}{c^{2}}\right), \\
+x' &= \beta(x - vt),
+\end{align}
+while $y' = y$ and $z' = z$. This symmetry preserves the speed of light $c$ in every inertial frame~\cite{einstein1905}.`,
+          notes: [
+            ['\\section{...}', 'Lệnh tạo mục lớn (Section) cấp cao nhất trong cấu trúc bài báo chuẩn \\documentclass{article}.'],
+            ['(1 - v^{2}/c^{2})^{-1/2}', 'Trong công thức nội dòng ($...$), ưu tiên dùng dấu gạch chéo (/) thay vì \\frac để tránh làm giãn chiều cao dòng văn bản.'],
+            ['\\left( ... \\right)', 'Chỉ dùng ngoặc co giãn \\left( và \\right) quanh phân số cao; với biểu thức thấp như (x - vt), ngoặc thường gọn hơn.']
+          ]
+        },
+        {
+          id: 'p_kingma2015',
+          title: 'Adam: A Method for Stochastic Optimization',
+          authors: 'Diederik P. Kingma & Jimmy Ba',
+          venue: 'ICLR 2015',
+          field: 'Tối ưu hóa',
+          tex: String.raw`\paragraph{Bias correction.}
+Since the moving averages are initialized as vectors of zeros, they are biased toward zero during the initial time steps, especially when $\beta_1, \beta_2 \in [0, 1)$ are close to $1$. We counteract this bias by computing
+\begin{align}
+\hat{m}_t &= \frac{m_t}{1 - \beta_1^{t}}, \\
+\hat{v}_t &= \frac{v_t}{1 - \beta_2^{t}},
+\end{align}
+where $\beta_1^{t}$ and $\beta_2^{t}$ denote $\beta_1$ and $\beta_2$ to the power $t$.`,
+          notes: [
+            ['\\paragraph{Bias correction.}', 'Kỹ thuật tiêu đề đoạn chạy liền dòng (run-in heading) rất phổ biến trong bài báo hội nghị (NeurIPS, ICLR, CVPR) để tiết kiệm không gian.'],
+            ['\\beta_1, \\beta_2 \\in [0, 1)', 'Ký hiệu khoảng nửa mở [0, 1) đi kèm quan hệ thuộc \\in giúp phát biểu miền siêu tham số ngắn gọn và chính xác.'],
+            ['\\beta_1^{t}', 'Khi vừa có chỉ số dưới vừa có lũy thừa trên cùng một ký hiệu, luôn chú thích rõ để người đọc không nhầm với chỉ số thời gian.']
+          ]
+        }
+      ];
+
+      function makeCard(id, lv, name, tex) {
+        return {
+          id: id,
+          lv: lv,
+          name: name,
+          tex: tex,
+          state: 'new',
+          step: 0,
+          ease: 2.5,
+          ivl: 0,
+          due: 0,
+          lapses: 0,
+          relearn: 0
+        };
+      }
+
+      function localDateStr(ms) {
+        const d = new Date(ms);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function endOfToday(ms) {
+        const d = new Date(ms);
+        d.setHours(23, 59, 59, 999);
+        return d.getTime();
+      }
+
+      function startOfTomorrow(ms) {
+        const d = new Date(ms);
+        d.setHours(24, 0, 0, 0);
+        return d.getTime();
+      }
+
+      function mergeSeedCards(state, now) {
+        const today = localDateStr(now);
+        const out = {
+          cards: {},
+          newToday: (state && state.newToday && state.newToday.d === today && typeof state.newToday.n === 'number')
+            ? { d: today, n: state.newToday.n }
+            : { d: today, n: 0 },
+          log: (state && state.log && typeof state.log === 'object') ? Object.assign({}, state.log) : {},
+          writing: (state && state.writing && typeof state.writing === 'object') ? Object.assign({}, state.writing) : {}
+        };
+
+        if (state && state.cards && typeof state.cards === 'object') {
+          const keys = Object.keys(state.cards);
+          for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            const c = state.cards[k];
+            if (!c || typeof c !== 'object' || typeof c.tex !== 'string') continue;
+            out.cards[k] = {
+              id: typeof c.id === 'string' ? c.id : k,
+              lv: typeof c.lv === 'number' && c.lv >= 1 ? c.lv : 1,
+              name: typeof c.name === 'string' ? c.name : '',
+              tex: c.tex,
+              state: (c.state === 'new' || c.state === 'learn' || c.state === 'review') ? c.state : 'new',
+              step: typeof c.step === 'number' ? c.step : 0,
+              ease: typeof c.ease === 'number' ? Math.max(1.3, c.ease) : 2.5,
+              ivl: typeof c.ivl === 'number' ? c.ivl : 0,
+              due: typeof c.due === 'number' ? c.due : 0,
+              lapses: typeof c.lapses === 'number' ? c.lapses : 0,
+              relearn: c.relearn ? 1 : 0
+            };
+          }
+        }
+
+        for (let i = 0; i < SEEDS.length; i++) {
+          const s = SEEDS[i];
+          if (!out.cards[s.id]) {
+            out.cards[s.id] = makeCard(s.id, s.lv, s.name, s.tex);
+          }
+        }
+        return out;
+      }
+
+      // --- Academic LaTeX renderer & transcription comparator (pure functions) ---
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normalizeWritingText(str) {
+        return String(str || '')
+          .replace(/\r\n?/g, '\n')
+          .split('\n')
+          .map(function (line) { return line.replace(/[ \t]+$/g, ''); })
+          .join('\n');
+      }
+
+      function compareWritingSource(typedRaw, targetRaw) {
+        const typed = normalizeWritingText(typedRaw);
+        const target = normalizeWritingText(targetRaw);
+        const targetLen = target.length;
+        const typedLen = typed.length;
+        const cmpLen = Math.min(typedLen, targetLen);
+        let matched = 0;
+        let errors = 0;
+        let firstErrorIdx = -1;
+
+        for (let i = 0; i < cmpLen; i++) {
+          if (typed[i] === target[i]) {
+            matched++;
+          } else {
+            errors++;
+            if (firstErrorIdx === -1) firstErrorIdx = i;
+          }
+        }
+        if (typedLen > targetLen) {
+          errors += typedLen - targetLen;
+          if (firstErrorIdx === -1) firstErrorIdx = targetLen;
+        }
+
+        const totalChecked = Math.max(typedLen, 1);
+        const accuracy = typedLen === 0 ? 100 : Math.round((matched / totalChecked) * 100);
+        const complete = typedLen === targetLen && errors === 0 && targetLen > 0;
+
+        let firstErrorLoc = null;
+        if (firstErrorIdx !== -1) {
+          const before = target.slice(0, Math.min(firstErrorIdx, targetLen));
+          const lines = before.split('\n');
+          firstErrorLoc = {
+            index: firstErrorIdx,
+            line: lines.length,
+            col: lines[lines.length - 1].length + 1,
+            expected: firstErrorIdx < targetLen ? target[firstErrorIdx] : '(hết đoạn)',
+            actual: firstErrorIdx < typedLen ? typed[firstErrorIdx] : '(thiếu)'
+          };
+        }
+
+        return {
+          typed: typed,
+          target: target,
+          matched: matched,
+          errors: errors,
+          typedLen: typedLen,
+          targetLen: targetLen,
+          accuracy: accuracy,
+          complete: complete,
+          firstError: firstErrorLoc
+        };
+      }
+
+      function renderAcademicLatex(source, katexApi) {
+        const api = katexApi || (typeof katex !== 'undefined' ? katex : null);
+        const raw = String(source || '').replace(/\r\n?/g, '\n').trim();
+        if (!raw) {
+          return '<p class="preview-placeholder" style="margin:0;">Bản biên dịch bài báo sẽ hiển thị tại đây khi bạn gõ.</p>';
+        }
+
+        const tokens = [];
+        const labels = {};
+        const cites = {};
+        let eqCounter = 0;
+        let citeCounter = 0;
+
+        function pushToken(html) {
+          const idx = tokens.length;
+          tokens.push(html);
+          return '\u0000TOK_' + idx + '\u0000';
+        }
+
+        function safeKatex(tex, displayMode) {
+          const trimmed = tex.trim();
+          if (!api) return '<code>' + escapeHtml(trimmed) + '</code>';
+          try {
+            return api.renderToString(trimmed, {
+              displayMode: Boolean(displayMode),
+              throwOnError: false,
+              strict: false
+            });
+          } catch (_e) {
+            return '<code>' + escapeHtml(trimmed) + '</code>';
+          }
+        }
+
+        let text = raw;
+
+        // 1. \begin{equation}...\end{equation}
+        text = text.replace(/\\begin\{equation\}([\s\S]*?)\\end\{equation\}/g, function (_m, body) {
+          eqCounter += 1;
+          const num = eqCounter;
+          const cleaned = body.replace(/\\label\{([^}]+)\}/g, function (_lm, key) {
+            labels[key.trim()] = num;
+            return '';
+          });
+          const mathHtml = safeKatex(cleaned, true);
+          return '\n\n' + pushToken(
+            '<div class="paper-eq"><div class="paper-eq-math">' + mathHtml +
+            '</div><span class="paper-eq-num">(' + num + ')</span></div>'
+          ) + '\n\n';
+        });
+
+        // 2. \begin{align}...\end{align} and align*
+        text = text.replace(/\\begin\{align(\*?)\}([\s\S]*?)\\end\{align\1\}/g, function (_m, star, body) {
+          let labelNum = null;
+          const cleaned = body.replace(/\\label\{([^}]+)\}/g, function (_lm, key) {
+            if (!star) {
+              eqCounter += 1;
+              labelNum = eqCounter;
+              labels[key.trim()] = labelNum;
+            }
+            return '';
+          });
+          const mathHtml = safeKatex('\\begin{aligned}' + cleaned.trim() + '\\end{aligned}', true);
+          return '\n\n' + pushToken(
+            '<div class="paper-eq"><div class="paper-eq-math">' + mathHtml + '</div>' +
+            (labelNum ? '<span class="paper-eq-num">(' + labelNum + ')</span>' : '') +
+            '</div>'
+          ) + '\n\n';
+        });
+
+        // 3. Display \[ ... \]
+        text = text.replace(/\\\[([\s\S]*?)\\\]/g, function (_m, body) {
+          const mathHtml = safeKatex(body, true);
+          return '\n\n' + pushToken(
+            '<div class="paper-eq"><div class="paper-eq-math">' + mathHtml + '</div></div>'
+          ) + '\n\n';
+        });
+
+        // 4. Inline $ ... $ (non-escaped)
+        text = text.replace(/(^|[^\\])\$([^$\n]+?)\$/g, function (_m, pre, body) {
+          return pre + pushToken(safeKatex(body, false));
+        });
+
+        // 5. Escape HTML in prose
+        text = escapeHtml(text);
+
+        // 6. Prose LaTeX structural environments & inline commands
+        function formatInlineProse(s) {
+          return s
+            .replace(/\\textbf\{([^}]*)\}/g, '<strong>$1</strong>')
+            .replace(/\\emph\{([^}]*)\}/g, '<em>$1</em>')
+            .replace(/\\textit\{([^}]*)\}/g, '<em>$1</em>')
+            .replace(/\\texttt\{([^}]*)\}/g, '<code class="paper-tt">$1</code>')
+            .replace(/\\eqref\{([^}]+)\}/g, function (_m, k) {
+              return '(' + (labels[k.trim()] || '?') + ')';
+            })
+            .replace(/\\ref\{([^}]+)\}/g, function (_m, k) {
+              return String(labels[k.trim()] || '?');
+            })
+            .replace(/\\cite\{([^}]+)\}/g, function (_m, keys) {
+              const parts = keys.split(',').map(function (k) {
+                const trimK = k.trim();
+                if (!cites[trimK]) {
+                  citeCounter += 1;
+                  cites[trimK] = citeCounter;
+                }
+                return cites[trimK];
+              });
+              return '<span class="paper-cite">[' + parts.join(', ') + ']</span>';
+            })
+            .replace(/\\paragraph\{([^}]*)\}/g, '<span class="paper-para-head">$1</span> ')
+            .replace(/~/g, '&nbsp;')
+            .replace(/---/g, '&mdash;')
+            .replace(/--/g, '&ndash;')
+            .replace(/``/g, '&ldquo;')
+            .replace(/''/g, '&rdquo;')
+            .replace(/\\%/g, '%')
+            .replace(/\\\$/g, '$')
+            .replace(/\\&amp;/g, '&amp;');
+        }
+
+        // Theorems
+        let thmCounter = 0;
+        text = text.replace(/\\begin\{theorem\}(?:\[([^\]]*)\])?([\s\S]*?)\\end\{theorem\}/g, function (_m, opt, body) {
+          thmCounter += 1;
+          const title = 'Theorem ' + thmCounter + (opt ? ' (' + opt + ')' : '') + '.';
+          const inner = formatInlineProse(body.trim()).replace(/\n+/g, ' ');
+          return '\n\n' + pushToken(
+            '<div class="paper-thm"><span class="paper-thm-head">' + title +
+            '</span> <span class="paper-thm-body">' + inner + '</span></div>'
+          ) + '\n\n';
+        });
+
+        // Proofs
+        text = text.replace(/\\begin\{proof\}([\s\S]*?)\\end\{proof\}/g, function (_m, body) {
+          const inner = formatInlineProse(body.trim()).replace(/\n+/g, ' ');
+          return '\n\n' + pushToken(
+            '<div class="paper-proof"><span class="paper-proof-head">Proof.</span> ' +
+            inner + '<span class="paper-qed" aria-hidden="true">&#9633;</span></div>'
+          ) + '\n\n';
+        });
+
+        // Sections / Subsections
+        text = text.replace(/\\section\{([^}]*)\}/g, function (_m, title) {
+          return '\n\n' + pushToken('<h3 class="paper-h1">' + formatInlineProse(title) + '</h3>') + '\n\n';
+        });
+        text = text.replace(/\\subsection\{([^}]*)\}/g, function (_m, title) {
+          return '\n\n' + pushToken('<h4 class="paper-h2">' + formatInlineProse(title) + '</h4>') + '\n\n';
+        });
+
+        // Split remaining text into paragraphs & block tokens
+        const blocks = text.split(/\n{2,}/);
+        const htmlParts = [];
+        for (let i = 0; i < blocks.length; i++) {
+          const b = blocks[i].trim();
+          if (!b) continue;
+          if (/^\u0000TOK_\d+\u0000$/.test(b)) {
+            htmlParts.push(b);
+          } else {
+            htmlParts.push('<p class="paper-p">' + formatInlineProse(b.replace(/\n/g, ' ')) + '</p>');
+          }
+        }
+
+        let outHtml = htmlParts.join('');
+        // Restore tokens (supports nested tokens inside theorems/proofs)
+        for (let pass = 0; pass < 3; pass++) {
+          outHtml = outHtml.replace(/\u0000TOK_(\d+)\u0000/g, function (_m, idx) {
+            return tokens[Number(idx)] || '';
+          });
+        }
+        return outHtml;
+      }
+
+      // MathML grading: strip <annotation> and compare strictly
+      function stripAnnotation(mathmlHtml) {
+        return mathmlHtml.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+      }
+
+      function renderNormalizedMathML(tex, katexApi) {
+        const api = katexApi || (typeof katex !== 'undefined' ? katex : null);
+        if (!api) throw new Error('KaTeX unavailable');
+        const trimmed = String(tex || '').trim();
+        if (!trimmed) throw new Error('Empty input');
+        const html = api.renderToString(trimmed, {
+          output: 'mathml',
+          throwOnError: true,
+          strict: false
+        });
+        return stripAnnotation(html);
+      }
+
+      function gradeAnswer(userTex, refTex, katexApi) {
+        try {
+          const userNorm = renderNormalizedMathML(userTex, katexApi);
+          const refNorm = renderNormalizedMathML(refTex, katexApi);
+          return userNorm === refNorm;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      // SM-2 Scheduler (pure function — returns next card state + human interval label)
+      function formatMinutes(mins) {
+        return mins + ' phút';
+      }
+
+      function formatDays(days) {
+        if (days < 30) return days + ' ngày';
+        if (days < 365) {
+          const months = Math.round((days / 30) * 10) / 10;
+          return String(months).replace('.', ',') + ' tháng';
+        }
+        const years = Math.round((days / 365) * 10) / 10;
+        return String(years).replace('.', ',') + ' năm';
+      }
+
+      function formatDurationMs(ms) {
+        if (ms <= 0) return 'ngay bây giờ';
+        const totalMin = Math.ceil(ms / MIN_MS);
+        if (totalMin < 60) return totalMin + ' phút';
+        const hours = Math.floor(totalMin / 60);
+        const mins = totalMin % 60;
+        if (hours < 24) {
+          return mins > 0 ? hours + ' giờ ' + mins + ' phút' : hours + ' giờ';
+        }
+        const days = Math.floor(hours / 24);
+        const remHours = hours % 24;
+        return remHours > 0 ? days + ' ngày ' + remHours + ' giờ' : days + ' ngày';
+      }
+
+      function scheduleCard(card, rating, now) {
+        const next = Object.assign({}, card);
+        let label = '';
+
+        if (card.state === 'new' || card.state === 'learn') {
+          const curStep = Math.min(Math.max(0, card.step), LEARNING_STEPS.length - 1);
+          if (rating === 1) {
+            // Lại -> step 0
+            next.state = 'learn';
+            next.step = 0;
+            const mins = LEARNING_STEPS[0];
+            next.due = now + mins * MIN_MS;
+            label = formatMinutes(mins);
+          } else if (rating === 2) {
+            // Khó -> repeat current step
+            next.state = 'learn';
+            next.step = curStep;
+            const mins = LEARNING_STEPS[curStep];
+            next.due = now + mins * MIN_MS;
+            label = formatMinutes(mins);
+          } else if (rating === 3) {
+            // Tốt -> next step, graduate when steps are done (ivl = 1 day, or keep ivl if relearn)
+            const nextStep = curStep + 1;
+            if (nextStep < LEARNING_STEPS.length) {
+              next.state = 'learn';
+              next.step = nextStep;
+              const mins = LEARNING_STEPS[nextStep];
+              next.due = now + mins * MIN_MS;
+              label = formatMinutes(mins);
+            } else {
+              next.state = 'review';
+              next.step = 0;
+              next.ivl = card.relearn ? Math.max(1, card.ivl) : GRADUATING_IVL;
+              next.relearn = 0;
+              next.due = now + next.ivl * DAY_MS;
+              label = formatDays(next.ivl);
+            }
+          } else if (rating === 4) {
+            // Dễ -> graduate immediately with 4 days
+            next.state = 'review';
+            next.step = 0;
+            next.relearn = 0;
+            next.ivl = EASY_IVL;
+            next.due = now + next.ivl * DAY_MS;
+            label = formatDays(next.ivl);
+          }
+        } else {
+          // state === 'review'
+          const curIvl = Math.max(1, card.ivl || 1);
+          if (rating === 1) {
+            // Lại -> lapses++, ease = max(1.3, ease - 0.2), ivl = max(1, round(ivl * 0.5)), relearn step = last step, due in 10 min
+            const lastStep = LEARNING_STEPS.length - 1;
+            const mins = LEARNING_STEPS[lastStep];
+            next.lapses = (card.lapses || 0) + 1;
+            next.ease = Math.max(1.3, Number((card.ease - 0.2).toFixed(4)));
+            next.ivl = Math.max(1, Math.round(curIvl * 0.5));
+            next.state = 'learn';
+            next.relearn = 1;
+            next.step = lastStep;
+            next.due = now + mins * MIN_MS;
+            label = formatMinutes(mins);
+          } else if (rating === 2) {
+            // Khó -> ivl = max(ivl+1, round(ivl*1.2)), ease -= 0.15
+            next.ivl = Math.max(curIvl + 1, Math.round(curIvl * 1.2));
+            next.ease = Math.max(1.3, Number((card.ease - 0.15).toFixed(4)));
+            next.due = now + next.ivl * DAY_MS;
+            label = formatDays(next.ivl);
+          } else if (rating === 3) {
+            // Tốt -> ivl = max(ivl+1, round(ivl*ease))
+            next.ivl = Math.max(curIvl + 1, Math.round(curIvl * card.ease));
+            next.due = now + next.ivl * DAY_MS;
+            label = formatDays(next.ivl);
+          } else if (rating === 4) {
+            // Dễ -> ivl = max(ivl+1, round(ivl*ease*1.3)), ease += 0.15
+            next.ivl = Math.max(curIvl + 1, Math.round(curIvl * card.ease * 1.3));
+            next.ease = Math.max(1.3, Number((card.ease + 0.15).toFixed(4)));
+            next.due = now + next.ivl * DAY_MS;
+            label = formatDays(next.ivl);
+          }
+        }
+
+        return { card: next, label: label };
+      }
+
+      function compareCardOrder(a, b) {
+        if (a.lv !== b.lv) return a.lv - b.lv;
+        const aSeed = SEED_ORDER.has(a.id) ? SEED_ORDER.get(a.id) : Number.MAX_SAFE_INTEGER;
+        const bSeed = SEED_ORDER.has(b.id) ? SEED_ORDER.get(b.id) : Number.MAX_SAFE_INTEGER;
+        if (aSeed !== bSeed) return aSeed - bSeed;
+        return a.id.localeCompare(b.id);
+      }
+
+      function ensureTodayCounter(state, now) {
+        const today = localDateStr(now);
+        if (!state.newToday || state.newToday.d !== today) {
+          state.newToday = { d: today, n: 0 };
+        }
+      }
+
+      function getNewRemaining(state, now) {
+        const today = localDateStr(now);
+        const used = (state.newToday && state.newToday.d === today) ? state.newToday.n : 0;
+        return Math.max(0, NEW_PER_DAY - used);
+      }
+
+      function getQueueCounts(state, now) {
+        const eod = endOfToday(now);
+        const cards = Object.values(state.cards);
+        let totalNew = 0;
+        let learning = 0;
+        let dueReview = 0;
+        for (let i = 0; i < cards.length; i++) {
+          const c = cards[i];
+          if (c.state === 'new') totalNew++;
+          else if (c.state === 'learn') learning++;
+          else if (c.state === 'review' && c.due <= eod) dueReview++;
+        }
+        return {
+          newCount: Math.min(totalNew, getNewRemaining(state, now)),
+          learnCount: learning,
+          reviewCount: dueReview
+        };
+      }
+
+      // Queue priority:
+      // 1. learn cards due now
+      // 2. review cards due today
+      // 3. new cards (ordered by level, within daily new limit)
+      // 4. learn cards due within 20 minutes
+      function pickNextCard(state, now) {
+        const cards = Object.values(state.cards);
+        const eod = endOfToday(now);
+
+        const learnDueNow = [];
+        const reviewDueToday = [];
+        const newCards = [];
+        const learnSoon = [];
+
+        for (let i = 0; i < cards.length; i++) {
+          const c = cards[i];
+          if (c.state === 'learn') {
+            if (c.due <= now) learnDueNow.push(c);
+            else if (c.due <= now + LEARN_AHEAD_MS) learnSoon.push(c);
+          } else if (c.state === 'review') {
+            if (c.due <= eod) reviewDueToday.push(c);
+          } else if (c.state === 'new') {
+            newCards.push(c);
+          }
+        }
+
+        if (learnDueNow.length > 0) {
+          learnDueNow.sort(function (a, b) { return a.due - b.due || compareCardOrder(a, b); });
+          return learnDueNow[0];
+        }
+        if (reviewDueToday.length > 0) {
+          reviewDueToday.sort(function (a, b) { return a.due - b.due || compareCardOrder(a, b); });
+          return reviewDueToday[0];
+        }
+        if (newCards.length > 0 && getNewRemaining(state, now) > 0) {
+          newCards.sort(compareCardOrder);
+          return newCards[0];
+        }
+        if (learnSoon.length > 0) {
+          learnSoon.sort(function (a, b) { return a.due - b.due || compareCardOrder(a, b); });
+          return learnSoon[0];
+        }
+        return null;
+      }
+
+      function getNextDueMs(state, now) {
+        const cards = Object.values(state.cards);
+        let earliest = Infinity;
+        let hasRemainingNew = false;
+
+        for (let i = 0; i < cards.length; i++) {
+          const c = cards[i];
+          if (c.state === 'learn' || c.state === 'review') {
+            if (c.due > now && c.due < earliest) {
+              earliest = c.due;
+            }
+          } else if (c.state === 'new') {
+            hasRemainingNew = true;
+          }
+        }
+
+        if (hasRemainingNew && getNewRemaining(state, now) === 0) {
+          const tomorrow = startOfTomorrow(now);
+          if (tomorrow < earliest) earliest = tomorrow;
+        }
+
+        return earliest === Infinity ? null : Math.max(0, earliest - now);
+      }
+
+      function applyRating(state, cardId, rating, now) {
+        const card = state.cards[cardId];
+        if (!card) return null;
+        ensureTodayCounter(state, now);
+        const wasNew = card.state === 'new';
+        const res = scheduleCard(card, rating, now);
+        state.cards[cardId] = res.card;
+        if (wasNew) {
+          state.newToday.n += 1;
+        }
+        const today = localDateStr(now);
+        state.log[today] = (state.log[today] || 0) + 1;
+        return res;
+      }
+
+      function computeStreak(log, now) {
+        if (!log || typeof log !== 'object') return 0;
+        const d = new Date(now);
+        d.setHours(12, 0, 0, 0);
+        let todayKey = localDateStr(d.getTime());
+        let streak = 0;
+
+        if (!(log[todayKey] > 0)) {
+          d.setDate(d.getDate() - 1);
+          todayKey = localDateStr(d.getTime());
+          if (!(log[todayKey] > 0)) return 0;
+        }
+
+        while (log[localDateStr(d.getTime())] > 0) {
+          streak += 1;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function computeStats(state, now) {
+        const cards = Object.values(state.cards);
+        let newCnt = 0;
+        let learnCnt = 0;
+        let reviewCnt = 0;
+        let matureCnt = 0;
+
+        for (let i = 0; i < cards.length; i++) {
+          const c = cards[i];
+          if (c.state === 'new') newCnt++;
+          else if (c.state === 'learn') learnCnt++;
+          else if (c.state === 'review') {
+            reviewCnt++;
+            if (c.ivl >= 21) matureCnt++;
+          }
+        }
+        const today = localDateStr(now);
+        return {
+          total: cards.length,
+          newCnt: newCnt,
+          learning: learnCnt,
+          reviewing: reviewCnt,
+          mature: matureCnt,
+          reviewsToday: (state.log && state.log[today]) ? state.log[today] : 0,
+          streak: computeStreak(state.log, now)
+        };
+      }
+
+      function validateImportPayload(parsed) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return { ok: false, error: 'Tệp JSON không hợp lệ.' };
+        }
+        if (!parsed.cards || typeof parsed.cards !== 'object' || Array.isArray(parsed.cards)) {
+          return { ok: false, error: 'Thiếu trường "cards" hợp lệ trong tệp JSON.' };
+        }
+        return { ok: true };
+      }
+
+      // Expose pure engine for deterministic testing
+      const engine = {
+        STORAGE_KEY: STORAGE_KEY,
+        LEARNING_STEPS: LEARNING_STEPS,
+        GRADUATING_IVL: GRADUATING_IVL,
+        EASY_IVL: EASY_IVL,
+        NEW_PER_DAY: NEW_PER_DAY,
+        SEEDS: SEEDS,
+        SEED_ID_SET: SEED_ID_SET,
+        parseSeeds: parseSeeds,
+        makeCard: makeCard,
+        localDateStr: localDateStr,
+        mergeSeedCards: mergeSeedCards,
+        stripAnnotation: stripAnnotation,
+        renderNormalizedMathML: renderNormalizedMathML,
+        gradeAnswer: gradeAnswer,
+        scheduleCard: scheduleCard,
+        pickNextCard: pickNextCard,
+        getQueueCounts: getQueueCounts,
+        getNextDueMs: getNextDueMs,
+        applyRating: applyRating,
+        computeStreak: computeStreak,
+        computeStats: computeStats,
+        validateImportPayload: validateImportPayload,
+        formatDays: formatDays,
+        formatMinutes: formatMinutes,
+        formatDurationMs: formatDurationMs,
+        PAPER_EXCERPTS: PAPER_EXCERPTS,
+        normalizeWritingText: normalizeWritingText,
+        compareWritingSource: compareWritingSource,
+        renderAcademicLatex: renderAcademicLatex
+      };
+
+      if (typeof window !== 'undefined') {
+        window.__TeXTypeEngine = engine;
+      }
+      if (typeof globalThis !== 'undefined' && typeof document === 'undefined') {
+        globalThis.__TeXTypeEngine = engine;
+        return;
+      }
+
+      // --- Persistence ---
+      function loadState() {
+        let raw = null;
+        try {
+          raw = localStorage.getItem(STORAGE_KEY);
+        } catch (_e) {
+          raw = null;
+        }
+        let parsed = null;
+        if (raw) {
+          try {
+            parsed = JSON.parse(raw);
+          } catch (_e) {
+            parsed = null;
+          }
+        }
+        return mergeSeedCards(parsed, Date.now());
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (_e) {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      // --- Safe KaTeX rendering helper ---
+      function renderMath(el, tex, displayMode) {
+        if (typeof katex === 'undefined') {
+          el.textContent = tex;
+          return false;
+        }
+        try {
+          katex.render(tex, el, {
+            displayMode: Boolean(displayMode),
+            throwOnError: true,
+            strict: false
+          });
+          return true;
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      // --- App State ---
+      let appState = loadState();
+      saveState(appState);
+
+      let activeTab = 'study';
+      let currentCardId = null;
+      let phaseStatus = 'typing'; // 'typing' | 'graded'
+      let lastResult = null; // { correct: boolean, gaveUp: boolean, typed: string }
+      let hintUsed = false;
+      let emptyTimer = null;
+      let activePaperIdx = 0;
+      let writeMode = 'copy'; // 'copy' | 'recall'
+      let writePeek = false;
+      let writeCompletedThisRun = false;
+      let pdfViewMode = 'ref'; // 'user' | 'ref'
+      let pdfZoom = 100;
+
+      // --- DOM Refs ---
+      const els = {
+        topbar: document.querySelector('.topbar'),
+        mainEl: document.querySelector('main'),
+        katexWarning: document.getElementById('katex-warning'),
+        brandHome: document.getElementById('brand-home'),
+        tabBtns: Array.from(document.querySelectorAll('.tab-btn')),
+        panels: {
+          study: document.getElementById('panel-study'),
+          write: document.getElementById('panel-write'),
+          cards: document.getElementById('panel-cards'),
+          data: document.getElementById('panel-data')
+        },
+        writeSelect: document.getElementById('write-select'),
+        writeModeCopy: document.getElementById('write-mode-copy'),
+        writeModeRecall: document.getElementById('write-mode-recall'),
+        writeCitation: document.getElementById('write-citation'),
+        writeStatus: document.getElementById('write-status'),
+        ideFilename: document.getElementById('ide-filename'),
+        writeSourceBlock: document.getElementById('write-source-block'),
+        writeMismatchHint: document.getElementById('write-mismatch-hint'),
+        writeSourceDiff: document.getElementById('write-source-diff'),
+        writeMetrics: document.getElementById('write-metrics'),
+        codeGutter: document.getElementById('code-gutter'),
+        ideCursorPos: document.getElementById('ide-cursor-pos'),
+        writeEditor: document.getElementById('write-editor'),
+        btnWriteReset: document.getElementById('btn-write-reset'),
+        btnWritePeek: document.getElementById('btn-write-peek'),
+        btnWriteCheck: document.getElementById('btn-write-check'),
+        btnWriteNext: document.getElementById('btn-write-next'),
+        writeAutoCompile: document.getElementById('write-auto-compile'),
+        pdfViewUser: document.getElementById('pdf-view-user'),
+        pdfViewRef: document.getElementById('pdf-view-ref'),
+        btnZoomOut: document.getElementById('btn-zoom-out'),
+        btnZoomIn: document.getElementById('btn-zoom-in'),
+        pdfZoomLabel: document.getElementById('pdf-zoom-label'),
+        pdfPage: document.getElementById('pdf-page'),
+        pdfDocTitle: document.getElementById('pdf-doc-title'),
+        pdfDocAuthors: document.getElementById('pdf-doc-authors'),
+        pdfDocVenue: document.getElementById('pdf-doc-venue'),
+        writePdfBody: document.getElementById('write-pdf-body'),
+        writeFeedback: document.getElementById('write-feedback'),
+        writeNotesList: document.getElementById('write-notes-list'),
+        cntNew: document.getElementById('cnt-new'),
+        cntLearn: document.getElementById('cnt-learn'),
+        cntReview: document.getElementById('cnt-review'),
+        studyActive: document.getElementById('study-active'),
+        studyEmpty: document.getElementById('study-empty'),
+        studyPhase: document.getElementById('study-phase'),
+        studyLevel: document.getElementById('study-level'),
+        btnHint: document.getElementById('btn-hint'),
+        targetFormula: document.getElementById('target-formula'),
+        learnGuide: document.getElementById('learn-guide'),
+        learnName: document.getElementById('learn-name'),
+        learnTex: document.getElementById('learn-tex'),
+        hintReveal: document.getElementById('hint-reveal'),
+        hintName: document.getElementById('hint-name'),
+        texInput: document.getElementById('tex-input'),
+        livePreview: document.getElementById('live-preview'),
+        preGradeActions: document.getElementById('pre-grade-actions'),
+        btnGiveup: document.getElementById('btn-giveup'),
+        btnSubmit: document.getElementById('btn-submit'),
+        feedbackArea: document.getElementById('feedback-area'),
+        feedbackTitle: document.getElementById('feedback-title'),
+        feedbackSub: document.getElementById('feedback-sub'),
+        correctionGrid: document.getElementById('correction-grid'),
+        confusionRaw: document.getElementById('confusion-raw'),
+        confusionRender: document.getElementById('confusion-render'),
+        keypointTex: document.getElementById('keypoint-tex'),
+        keypointName: document.getElementById('keypoint-name'),
+        ratingBar: document.getElementById('rating-bar'),
+        ratingHint: document.getElementById('rating-hint'),
+        emptyNext: document.getElementById('empty-next'),
+        emptySummary: document.getElementById('empty-summary'),
+        addCardForm: document.getElementById('add-card-form'),
+        newCardName: document.getElementById('new-card-name'),
+        newCardLv: document.getElementById('new-card-lv'),
+        newCardTex: document.getElementById('new-card-tex'),
+        newCardPreview: document.getElementById('new-card-preview'),
+        addCardMsg: document.getElementById('add-card-msg'),
+        cardsSearch: document.getElementById('cards-search'),
+        cardsFilterState: document.getElementById('cards-filter-state'),
+        cardsFilterLv: document.getElementById('cards-filter-lv'),
+        cardsListCount: document.getElementById('cards-list-count'),
+        cardsTbody: document.getElementById('cards-tbody'),
+        statTotal: document.getElementById('stat-total'),
+        statNew: document.getElementById('stat-new'),
+        statLearning: document.getElementById('stat-learning'),
+        statReviewing: document.getElementById('stat-reviewing'),
+        statMature: document.getElementById('stat-mature'),
+        statToday: document.getElementById('stat-today'),
+        statStreak: document.getElementById('stat-streak'),
+        btnExport: document.getElementById('btn-export'),
+        btnImport: document.getElementById('btn-import'),
+        importFile: document.getElementById('import-file'),
+        btnReset: document.getElementById('btn-reset'),
+        resetConfirm: document.getElementById('reset-confirm'),
+        btnResetCancel: document.getElementById('btn-reset-cancel'),
+        btnResetConfirm: document.getElementById('btn-reset-confirm'),
+        dataMsg: document.getElementById('data-msg')
+      };
+
+      function updateHeaderCounts() {
+        const counts = getQueueCounts(appState, Date.now());
+        els.cntNew.textContent = String(counts.newCount);
+        els.cntLearn.textContent = String(counts.learnCount);
+        els.cntReview.textContent = String(counts.reviewCount);
+      }
+
+      function renderLivePreview(tex, container, emptyText) {
+        container.innerHTML = '';
+        const trimmed = tex.trim();
+        if (!trimmed) {
+          const span = document.createElement('span');
+          span.className = 'preview-placeholder';
+          span.textContent = emptyText;
+          container.appendChild(span);
+          return false;
+        }
+        const mathWrap = document.createElement('div');
+        mathWrap.className = 'preview-math';
+        const ok = renderMath(mathWrap, trimmed, true);
+        if (ok) {
+          container.appendChild(mathWrap);
+          return true;
+        }
+        const errSpan = document.createElement('span');
+        errSpan.className = 'preview-err';
+        errSpan.textContent = 'Cú pháp LaTeX chưa hoàn chỉnh';
+        container.appendChild(errSpan);
+        return false;
+      }
+
+      function stopEmptyTimer() {
+        if (emptyTimer !== null) {
+          clearInterval(emptyTimer);
+          emptyTimer = null;
+        }
+      }
+
+      function startEmptyTimer() {
+        stopEmptyTimer();
+        emptyTimer = setInterval(function () {
+          if (activeTab !== 'study' || currentCardId !== null) {
+            stopEmptyTimer();
+            return;
+          }
+          const next = pickNextCard(appState, Date.now());
+          if (next) {
+            stopEmptyTimer();
+            loadNextCard();
+          } else {
+            renderEmptyQueue();
+          }
+        }, 15000);
+      }
+
+      function renderEmptyQueue() {
+        const now = Date.now();
+        els.studyActive.hidden = true;
+        els.studyEmpty.hidden = false;
+        const nextMs = getNextDueMs(appState, now);
+        if (nextMs === null) {
+          els.emptyNext.textContent = 'Không có thẻ nào trong hàng đợi tiếp theo.';
+        } else {
+          els.emptyNext.textContent = 'Thẻ tiếp theo sau ' + formatDurationMs(nextMs) + '.';
+        }
+        const stats = computeStats(appState, now);
+        els.emptySummary.textContent = 'Hôm nay đã hoàn thành ' + stats.reviewsToday + ' lượt ôn · Chuỗi ' + stats.streak + ' ngày.';
+      }
+
+      function loadNextCard() {
+        const now = Date.now();
+        ensureTodayCounter(appState, now);
+        updateHeaderCounts();
+
+        const next = pickNextCard(appState, now);
+        if (!next) {
+          currentCardId = null;
+          phaseStatus = 'typing';
+          lastResult = null;
+          hintUsed = false;
+          renderEmptyQueue();
+          startEmptyTimer();
+          return;
+        }
+
+        stopEmptyTimer();
+        currentCardId = next.id;
+        phaseStatus = 'typing';
+        lastResult = null;
+        hintUsed = false;
+
+        els.studyEmpty.hidden = true;
+        els.studyActive.hidden = false;
+
+        const isNew = next.state === 'new';
+        els.studyPhase.textContent = isNew ? 'Học mới' : (next.state === 'learn' ? 'Đang học' : 'Ôn tập');
+        els.studyLevel.textContent = 'Cấp ' + next.lv;
+
+        // Target formula (display mode, large)
+        els.targetFormula.innerHTML = '';
+        renderMath(els.targetFormula, next.tex, true);
+
+        // Learn vs Recall phase
+        if (isNew) {
+          els.learnGuide.hidden = false;
+          els.learnName.textContent = next.name;
+          els.learnTex.textContent = next.tex;
+          els.btnHint.hidden = true;
+          els.hintReveal.hidden = true;
+        } else {
+          els.learnGuide.hidden = true;
+          els.btnHint.hidden = false;
+          els.btnHint.disabled = false;
+          els.hintReveal.hidden = true;
+          els.hintName.textContent = next.name;
+        }
+
+        // Reset input & feedback
+        els.texInput.value = '';
+        els.texInput.disabled = false;
+        els.texInput.classList.remove('is-correct', 'is-wrong');
+        renderLivePreview('', els.livePreview, 'Xem trước công thức');
+        els.preGradeActions.hidden = false;
+        els.feedbackArea.hidden = true;
+        els.correctionGrid.hidden = true;
+        els.ratingBar.innerHTML = '';
+
+        if (activeTab === 'study') {
+          els.texInput.focus();
+        }
+      }
+
+      function revealHint() {
+        if (phaseStatus !== 'typing' || !currentCardId) return;
+        const card = appState.cards[currentCardId];
+        if (!card || card.state === 'new') return;
+        hintUsed = true;
+        els.hintReveal.hidden = false;
+        els.btnHint.disabled = true;
+        els.texInput.focus();
+      }
+
+      function submitAnswer(gaveUp) {
+        if (phaseStatus !== 'typing' || !currentCardId) return;
+        const card = appState.cards[currentCardId];
+        if (!card) return;
+
+        const typed = els.texInput.value;
+        if (!gaveUp && !typed.trim()) {
+          els.texInput.focus();
+          return;
+        }
+
+        const correct = gaveUp ? false : gradeAnswer(typed, card.tex);
+        phaseStatus = 'graded';
+        lastResult = { correct: correct, gaveUp: Boolean(gaveUp), typed: typed };
+
+        els.texInput.disabled = true;
+        els.texInput.classList.toggle('is-correct', correct);
+        els.texInput.classList.toggle('is-wrong', !correct);
+        els.preGradeActions.hidden = true;
+        els.btnHint.hidden = true;
+        els.feedbackArea.hidden = false;
+
+        const now = Date.now();
+        els.ratingBar.innerHTML = '';
+
+        if (correct) {
+          els.feedbackTitle.textContent = 'Chính xác';
+          els.feedbackTitle.className = 'status-heading is-ok';
+          els.feedbackSub.textContent = card.name + (typed.trim() !== card.tex.trim() ? ' · Mẫu: ' + card.tex : '');
+          els.correctionGrid.hidden = true;
+
+          const options = [
+            { rating: 2, label: 'Khó', key: '2', cls: '' },
+            { rating: 3, label: 'Tốt', key: '3', cls: 'is-primary' }
+          ];
+          if (!hintUsed) {
+            options.push({ rating: 4, label: 'Dễ', key: '4', cls: '' });
+          }
+
+          for (let i = 0; i < options.length; i++) {
+            const opt = options[i];
+            const preview = scheduleCard(card, opt.rating, now);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rate-btn' + (opt.cls ? ' ' + opt.cls : '');
+            btn.dataset.rating = String(opt.rating);
+            btn.innerHTML =
+              '<span class="rate-top">' + opt.label + ' <span class="kbd">' + opt.key + '</span></span>' +
+              '<span class="rate-ivl">' + preview.label + '</span>';
+            btn.addEventListener('click', function () {
+              rateCurrent(opt.rating);
+            });
+            els.ratingBar.appendChild(btn);
+          }
+
+          els.ratingHint.textContent = hintUsed
+            ? 'Nhấn Enter để chọn Tốt, hoặc phím 2–3 (đã dùng gợi ý nên ẩn Dễ).'
+            : 'Nhấn Enter để chọn Tốt, hoặc phím 2–4.';
+        } else {
+          els.feedbackTitle.textContent = gaveUp ? 'Đã bỏ qua' : 'Chưa chính xác';
+          els.feedbackTitle.className = 'status-heading is-err';
+          els.feedbackSub.textContent = 'So sánh kết quả rồi chọn Lại để ôn lại sớm.';
+          els.correctionGrid.hidden = false;
+
+          const trimmed = typed.trim();
+          els.confusionRaw.textContent = trimmed ? trimmed : '(trống)';
+          els.confusionRender.innerHTML = '';
+          if (trimmed) {
+            const rendered = renderMath(els.confusionRender, trimmed, false);
+            if (!rendered) {
+              els.confusionRender.textContent = '(lỗi cú pháp LaTeX)';
+            }
+          }
+
+          els.keypointTex.textContent = card.tex;
+          els.keypointName.textContent = card.name;
+
+          const preview = scheduleCard(card, 1, now);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rate-btn is-again';
+          btn.dataset.rating = '1';
+          btn.innerHTML =
+            '<span class="rate-top">Lại <span class="kbd">1</span></span>' +
+            '<span class="rate-ivl">' + preview.label + '</span>';
+          btn.addEventListener('click', function () {
+            rateCurrent(1);
+          });
+          els.ratingBar.appendChild(btn);
+
+          els.ratingHint.textContent = 'Nhấn Enter hoặc phím 1 để tiếp tục.';
+        }
+      }
+
+      function rateCurrent(rating) {
+        if (phaseStatus !== 'graded' || !currentCardId || !lastResult) return;
+        if (!lastResult.correct && rating !== 1) return;
+        if (lastResult.correct && rating === 1) return;
+        if (lastResult.correct && hintUsed && rating === 4) return;
+
+        applyRating(appState, currentCardId, rating, Date.now());
+        saveState(appState);
+        loadNextCard();
+      }
+
+      // --- Tab: Thẻ ---
+      function stateLabelVi(state) {
+        if (state === 'new') return 'Mới';
+        if (state === 'learn') return 'Đang học';
+        return 'Đang ôn';
+      }
+
+      function intervalLabelVi(card) {
+        if (card.state === 'new') return '—';
+        if (card.state === 'learn') {
+          const mins = LEARNING_STEPS[Math.min(card.step || 0, LEARNING_STEPS.length - 1)];
+          return formatMinutes(mins);
+        }
+        return formatDays(Math.max(1, card.ivl || 1));
+      }
+
+      function renderCardsList() {
+        const query = els.cardsSearch.value.trim().toLowerCase();
+        const stateFilter = els.cardsFilterState.value;
+        const lvFilter = els.cardsFilterLv.value;
+
+        const allCards = Object.values(appState.cards).sort(compareCardOrder);
+        const filtered = allCards.filter(function (c) {
+          if (stateFilter !== 'all' && c.state !== stateFilter) return false;
+          if (lvFilter !== 'all' && String(c.lv) !== lvFilter) return false;
+          if (query) {
+            const hay = (c.name + ' ' + c.tex).toLowerCase();
+            if (hay.indexOf(query) === -1) return false;
+          }
+          return true;
+        });
+
+        els.cardsListCount.textContent = 'Hiển thị ' + filtered.length + ' / ' + allCards.length + ' thẻ';
+        els.cardsTbody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 7;
+          td.style.textAlign = 'center';
+          td.style.color = 'var(--ink-muted)';
+          td.style.padding = '24px 0';
+          td.textContent = 'Không tìm thấy thẻ phù hợp.';
+          tr.appendChild(td);
+          els.cardsTbody.appendChild(tr);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < filtered.length; i++) {
+          const c = filtered[i];
+          const tr = document.createElement('tr');
+
+          const tdLv = document.createElement('td');
+          tdLv.textContent = 'Cấp ' + c.lv;
+          tr.appendChild(tdLv);
+
+          const tdName = document.createElement('td');
+          tdName.className = 'card-name-cell';
+          tdName.textContent = c.name;
+          tr.appendChild(tdName);
+
+          const tdFormula = document.createElement('td');
+          tdFormula.className = 'card-formula-cell';
+          renderMath(tdFormula, c.tex, false);
+          tr.appendChild(tdFormula);
+
+          const tdTex = document.createElement('td');
+          tdTex.className = 'card-tex-cell';
+          tdTex.textContent = c.tex;
+          tr.appendChild(tdTex);
+
+          const tdState = document.createElement('td');
+          tdState.className = 'state-text' + (c.state === 'learn' ? ' is-learn' : (c.state === 'review' ? ' is-review' : ''));
+          tdState.textContent = stateLabelVi(c.state);
+          tr.appendChild(tdState);
+
+          const tdIvl = document.createElement('td');
+          tdIvl.textContent = intervalLabelVi(c);
+          tr.appendChild(tdIvl);
+
+          const tdAct = document.createElement('td');
+          if (!SEED_ID_SET.has(c.id)) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-danger btn-del';
+            delBtn.textContent = 'Xóa';
+            delBtn.setAttribute('aria-label', 'Xóa thẻ ' + c.name);
+            delBtn.addEventListener('click', function () {
+              delete appState.cards[c.id];
+              if (currentCardId === c.id) {
+                currentCardId = null;
+              }
+              saveState(appState);
+              updateHeaderCounts();
+              renderCardsList();
+            });
+            tdAct.appendChild(delBtn);
+          }
+          tr.appendChild(tdAct);
+
+          frag.appendChild(tr);
+        }
+        els.cardsTbody.appendChild(frag);
+      }
+
+      // --- Tab: Dữ liệu ---
+      function renderDataTab() {
+        const stats = computeStats(appState, Date.now());
+        els.statTotal.textContent = String(stats.total);
+        els.statNew.textContent = String(stats.newCnt);
+        els.statLearning.textContent = String(stats.learning);
+        els.statReviewing.textContent = String(stats.reviewing);
+        els.statMature.textContent = String(stats.mature);
+        els.statToday.textContent = String(stats.reviewsToday);
+        els.statStreak.textContent = String(stats.streak);
+      }
+
+      // --- Tab: Viết (Overleaf-style Side-by-Side LaTeX IDE) ---
+      function paperFilename(paper) {
+        return paper.id.replace(/^p_/, '') + '.tex';
+      }
+
+      function populatePaperSelect() {
+        els.writeSelect.innerHTML = '';
+        for (let i = 0; i < PAPER_EXCERPTS.length; i++) {
+          const p = PAPER_EXCERPTS[i];
+          const rec = appState.writing && appState.writing[p.id];
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = paperFilename(p) + ' — ' + p.title + ' (' + p.authors + ')' + (rec && rec.completed ? ' — Đã xong' : '');
+          els.writeSelect.appendChild(opt);
+        }
+        els.writeSelect.value = String(activePaperIdx);
+      }
+
+      function updateLineNumbers() {
+        const text = els.writeEditor.value;
+        const count = Math.max(14, text.split('\n').length + 1);
+        let nums = '';
+        for (let i = 1; i <= count; i++) {
+          nums += (i > 1 ? '\n' : '') + i;
+        }
+        els.codeGutter.textContent = nums;
+        els.codeGutter.scrollTop = els.writeEditor.scrollTop;
+      }
+
+      function updateCursorIndicator() {
+        const pos = els.writeEditor.selectionStart || 0;
+        const before = els.writeEditor.value.slice(0, pos);
+        const lines = before.split('\n');
+        els.ideCursorPos.textContent = 'Dòng ' + lines.length + ', Cột ' + (lines[lines.length - 1].length + 1);
+      }
+
+      function renderPdfPane() {
+        const paper = PAPER_EXCERPTS[activePaperIdx];
+        if (!paper) return;
+        const isUser = pdfViewMode === 'user';
+        els.pdfViewUser.setAttribute('aria-pressed', isUser ? 'true' : 'false');
+        els.pdfViewRef.setAttribute('aria-pressed', isUser ? 'false' : 'true');
+
+        els.pdfDocTitle.textContent = paper.title;
+        els.pdfDocAuthors.textContent = paper.authors;
+        els.pdfDocVenue.textContent = paper.venue + ' · ' + paper.field;
+
+        if (isUser) {
+          if (!els.writeEditor.value.trim()) {
+            els.writePdfBody.innerHTML =
+              '<p class="pdf-empty-note">Bắt đầu gõ mã LaTeX ở khung bên trái để biên dịch nội dung bài báo tại đây, hoặc chuyển sang «Bài mẫu» để xem bản gốc.</p>';
+          } else {
+            els.writePdfBody.innerHTML = renderAcademicLatex(els.writeEditor.value);
+          }
+        } else {
+          els.writePdfBody.innerHTML = renderAcademicLatex(paper.tex);
+        }
+      }
+
+      function applyPdfZoom() {
+        els.pdfZoomLabel.textContent = pdfZoom + '%';
+        els.pdfPage.style.transform = pdfZoom === 100 ? '' : 'scale(' + (pdfZoom / 100) + ')';
+      }
+
+      function renderSourceDiff(cmp) {
+        const target = cmp.target;
+        const typed = cmp.typed;
+        const frag = document.createDocumentFragment();
+        let runCls = '';
+        let runBuf = '';
+
+        function flush() {
+          if (!runBuf) return;
+          const span = document.createElement('span');
+          span.className = runCls;
+          span.textContent = runBuf;
+          frag.appendChild(span);
+          runBuf = '';
+        }
+
+        for (let i = 0; i < target.length; i++) {
+          let cls;
+          if (i < typed.length) {
+            cls = typed[i] === target[i] ? 'diff-ok' : 'diff-err';
+          } else if (i === typed.length) {
+            cls = 'diff-caret';
+          } else {
+            cls = 'diff-rest';
+          }
+          if (cls !== runCls) {
+            flush();
+            runCls = cls;
+          }
+          runBuf += target[i];
+        }
+        flush();
+
+        els.writeSourceDiff.innerHTML = '';
+        els.writeSourceDiff.appendChild(frag);
+      }
+
+      function formatCharDisplay(ch) {
+        if (ch === '\n') return '↵ (xuống dòng)';
+        if (ch === ' ') return '␣ (dấu cách)';
+        return '"' + ch + '"';
+      }
+
+      function updateWritingProgress(showExplicitFeedback, forceCompile) {
+        const paper = PAPER_EXCERPTS[activePaperIdx];
+        if (!paper) return;
+        const cmp = compareWritingSource(els.writeEditor.value, paper.tex);
+
+        updateLineNumbers();
+        updateCursorIndicator();
+        renderSourceDiff(cmp);
+
+        els.writeMetrics.textContent =
+          cmp.typedLen + ' / ' + cmp.targetLen + ' ký tự · Chính xác ' + cmp.accuracy + '%' +
+          (cmp.errors > 0 ? ' · Lỗi ' + cmp.errors : '');
+
+        if (cmp.firstError) {
+          els.writeMismatchHint.className = 'ide-mismatch';
+          els.writeMismatchHint.textContent =
+            'Sai dòng ' + cmp.firstError.line + ', cột ' + cmp.firstError.col +
+            ': cần ' + formatCharDisplay(cmp.firstError.expected);
+        } else if (cmp.complete) {
+          els.writeMismatchHint.className = 'ide-mismatch is-ok';
+          els.writeMismatchHint.textContent = 'Khớp 100%';
+        } else {
+          els.writeMismatchHint.className = 'ide-mismatch';
+          els.writeMismatchHint.textContent = '';
+        }
+
+        if (forceCompile || els.writeAutoCompile.checked) {
+          if (forceCompile && els.writeEditor.value.trim()) {
+            pdfViewMode = 'user';
+          }
+          renderPdfPane();
+        }
+
+        // Save draft
+        if (!appState.writing || typeof appState.writing !== 'object') {
+          appState.writing = {};
+        }
+        const prev = appState.writing[paper.id] || { completed: false, bestAcc: 0, attempts: 0, draft: '' };
+        prev.draft = els.writeEditor.value;
+
+        if (cmp.complete) {
+          const authorClean = paper.authors.replace(/\.$/, '');
+          els.writeFeedback.hidden = false;
+          els.writeFeedback.className = 'write-feedback-bar is-ok';
+          els.writeFeedback.textContent =
+            'Hoàn thành đoạn trích! Đã biên dịch và khớp 100% mã LaTeX học thuật của ' + authorClean + '.';
+          els.btnWriteNext.hidden = activePaperIdx >= PAPER_EXCERPTS.length - 1;
+
+          if (!writeCompletedThisRun) {
+            writeCompletedThisRun = true;
+            prev.completed = true;
+            prev.bestAcc = Math.max(prev.bestAcc || 0, 100);
+            prev.attempts = (prev.attempts || 0) + 1;
+            const today = localDateStr(Date.now());
+            appState.log[today] = (appState.log[today] || 0) + 1;
+            appState.writing[paper.id] = prev;
+            saveState(appState);
+            populatePaperSelect();
+            updateWritingStatusText();
+          } else {
+            appState.writing[paper.id] = prev;
+            saveState(appState);
+          }
+        } else {
+          els.btnWriteNext.hidden = true;
+          appState.writing[paper.id] = prev;
+          saveState(appState);
+
+          if (showExplicitFeedback) {
+            els.writeFeedback.hidden = false;
+            els.writeFeedback.className = 'write-feedback-bar is-err';
+            if (cmp.firstError) {
+              els.writeFeedback.textContent =
+                'Đã biên dịch · Chưa khớp tại dòng ' + cmp.firstError.line + ', cột ' + cmp.firstError.col +
+                ': cần ' + formatCharDisplay(cmp.firstError.expected) +
+                ', hiện tại là ' + formatCharDisplay(cmp.firstError.actual) + '.';
+            } else {
+              els.writeFeedback.textContent =
+                'Đã biên dịch · Còn thiếu ' + (cmp.targetLen - cmp.typedLen) + ' ký tự để hoàn thành đoạn trích.';
+            }
+          } else {
+            els.writeFeedback.hidden = true;
+          }
+        }
+      }
+
+      function updateWritingStatusText() {
+        let doneCount = 0;
+        for (let i = 0; i < PAPER_EXCERPTS.length; i++) {
+          const rec = appState.writing && appState.writing[PAPER_EXCERPTS[i].id];
+          if (rec && rec.completed) doneCount++;
+        }
+        const cur = PAPER_EXCERPTS[activePaperIdx];
+        const curRec = appState.writing && appState.writing[cur.id];
+        els.writeStatus.textContent =
+          (curRec && curRec.completed ? 'Đã hoàn thành · ' : '') +
+          'Đã chép ' + doneCount + ' / ' + PAPER_EXCERPTS.length + ' bài';
+      }
+
+      function updateWriteModeVisibility() {
+        const isCopy = writeMode === 'copy';
+        els.writeModeCopy.setAttribute('aria-pressed', isCopy ? 'true' : 'false');
+        els.writeModeRecall.setAttribute('aria-pressed', isCopy ? 'false' : 'true');
+        els.writeSourceBlock.hidden = !isCopy && !writePeek;
+        els.btnWritePeek.hidden = isCopy;
+        els.btnWritePeek.textContent = writePeek ? 'Ẩn mã mẫu' : 'Hiện mã mẫu';
+      }
+
+      function loadPaperExcerpt(idx) {
+        activePaperIdx = Math.max(0, Math.min(PAPER_EXCERPTS.length - 1, idx));
+        const paper = PAPER_EXCERPTS[activePaperIdx];
+        writePeek = false;
+
+        populatePaperSelect();
+        els.ideFilename.textContent = paperFilename(paper);
+        els.writeCitation.innerHTML =
+          '<strong>' + escapeHtml(paper.title) + '</strong> · ' +
+          escapeHtml(paper.authors) + ' · ' +
+          escapeHtml(paper.venue);
+        updateWritingStatusText();
+
+        const savedRec = appState.writing && appState.writing[paper.id];
+        const savedDraft = (savedRec && typeof savedRec.draft === 'string') ? savedRec.draft : '';
+        els.writeEditor.value = savedDraft;
+        writeCompletedThisRun = compareWritingSource(savedDraft, paper.tex).complete;
+        pdfViewMode = savedDraft.trim() ? 'user' : 'ref';
+
+        els.writeNotesList.innerHTML = '';
+        for (let i = 0; i < paper.notes.length; i++) {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = paper.notes[i][0];
+          li.appendChild(strong);
+          li.appendChild(document.createTextNode(' — ' + paper.notes[i][1]));
+          els.writeNotesList.appendChild(li);
+        }
+
+        applyPdfZoom();
+        updateWriteModeVisibility();
+        updateWritingProgress(false, true);
+      }
+
+      // --- Tab Switching ---
+      function switchTab(tab) {
+        activeTab = tab;
+        const isIde = tab === 'write';
+        els.mainEl.classList.toggle('is-ide', isIde);
+        els.topbar.classList.toggle('is-ide', isIde);
+
+        for (let i = 0; i < els.tabBtns.length; i++) {
+          const btn = els.tabBtns[i];
+          const isSelected = btn.dataset.tab === tab;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        }
+        els.panels.study.hidden = tab !== 'study';
+        els.panels.write.hidden = tab !== 'write';
+        els.panels.cards.hidden = tab !== 'cards';
+        els.panels.data.hidden = tab !== 'data';
+
+        if (tab === 'study') {
+          if (!currentCardId || !appState.cards[currentCardId]) {
+            loadNextCard();
+          } else if (phaseStatus === 'typing') {
+            els.texInput.focus();
+          }
+        } else {
+          stopEmptyTimer();
+          if (tab === 'write') {
+            loadPaperExcerpt(activePaperIdx);
+            els.writeEditor.focus();
+          } else if (tab === 'cards') {
+            renderCardsList();
+          } else if (tab === 'data') {
+            els.resetConfirm.hidden = true;
+            renderDataTab();
+          }
+        }
+      }
+
+      // --- Event Listeners ---
+      els.brandHome.addEventListener('click', function () {
+        switchTab('study');
+      });
+
+      for (let i = 0; i < els.tabBtns.length; i++) {
+        els.tabBtns[i].addEventListener('click', function (e) {
+          switchTab(e.currentTarget.dataset.tab);
+        });
+      }
+
+      els.btnHint.addEventListener('click', revealHint);
+      els.btnSubmit.addEventListener('click', function () { submitAnswer(false); });
+      els.btnGiveup.addEventListener('click', function () { submitAnswer(true); });
+
+      els.texInput.addEventListener('input', function () {
+        renderLivePreview(els.texInput.value, els.livePreview, 'Xem trước công thức');
+      });
+
+      els.texInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          e.stopPropagation();
+          submitAnswer(false);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          submitAnswer(true);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (activeTab !== 'study' || phaseStatus !== 'graded' || !lastResult) return;
+        if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          rateCurrent(lastResult.correct ? 3 : 1);
+          return;
+        }
+        if (e.key === '1' && !lastResult.correct) {
+          e.preventDefault();
+          rateCurrent(1);
+        } else if (e.key === '2' && lastResult.correct) {
+          e.preventDefault();
+          rateCurrent(2);
+        } else if (e.key === '3' && lastResult.correct) {
+          e.preventDefault();
+          rateCurrent(3);
+        } else if (e.key === '4' && lastResult.correct && !hintUsed) {
+          e.preventDefault();
+          rateCurrent(4);
+        }
+      });
+
+      // Add custom card form
+      els.newCardTex.addEventListener('input', function () {
+        renderLivePreview(els.newCardTex.value, els.newCardPreview, 'Xem trước công thức mới');
+      });
+
+      els.addCardForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = els.newCardName.value.trim();
+        const lv = Number(els.newCardLv.value) || 1;
+        const tex = els.newCardTex.value.trim();
+
+        els.addCardMsg.className = 'form-msg';
+        els.addCardMsg.textContent = '';
+
+        if (!name) {
+          els.addCardMsg.className = 'form-msg is-err';
+          els.addCardMsg.textContent = 'Vui lòng nhập tên thẻ.';
+          els.newCardName.focus();
+          return;
+        }
+        if (!tex) {
+          els.addCardMsg.className = 'form-msg is-err';
+          els.addCardMsg.textContent = 'Vui lòng nhập mã LaTeX.';
+          els.newCardTex.focus();
+          return;
+        }
+
+        // Validate strictly with KaTeX
+        try {
+          if (typeof katex === 'undefined') throw new Error('KaTeX chưa sẵn sàng');
+          katex.renderToString(tex, { throwOnError: true, strict: false });
+        } catch (err) {
+          els.addCardMsg.className = 'form-msg is-err';
+          els.addCardMsg.textContent = 'Mã LaTeX không hợp lệ: ' + (err && err.message ? err.message : 'lỗi cú pháp');
+          els.newCardTex.focus();
+          return;
+        }
+
+        const id = 'c' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        appState.cards[id] = makeCard(id, lv, name, tex);
+        saveState(appState);
+        updateHeaderCounts();
+
+        els.newCardName.value = '';
+        els.newCardTex.value = '';
+        renderLivePreview('', els.newCardPreview, 'Xem trước công thức mới');
+        els.addCardMsg.className = 'form-msg is-ok';
+        els.addCardMsg.textContent = 'Đã thêm thẻ "' + name + '".';
+        renderCardsList();
+      });
+
+      els.cardsSearch.addEventListener('input', renderCardsList);
+      els.cardsFilterState.addEventListener('change', renderCardsList);
+      els.cardsFilterLv.addEventListener('change', renderCardsList);
+
+      // Writing mode events
+      els.writeSelect.addEventListener('change', function () {
+        loadPaperExcerpt(Number(els.writeSelect.value) || 0);
+        els.writeEditor.focus();
+      });
+
+      els.writeModeCopy.addEventListener('click', function () {
+        writeMode = 'copy';
+        writePeek = false;
+        updateWriteModeVisibility();
+        els.writeEditor.focus();
+      });
+
+      els.writeModeRecall.addEventListener('click', function () {
+        writeMode = 'recall';
+        writePeek = false;
+        updateWriteModeVisibility();
+        els.writeEditor.focus();
+      });
+
+      els.btnWritePeek.addEventListener('click', function () {
+        writePeek = !writePeek;
+        updateWriteModeVisibility();
+        els.writeEditor.focus();
+      });
+
+      els.writeEditor.addEventListener('input', function () {
+        if (els.writeEditor.value.trim() && pdfViewMode === 'ref' && els.writeAutoCompile.checked) {
+          pdfViewMode = 'user';
+        }
+        updateWritingProgress(false, false);
+      });
+
+      els.writeEditor.addEventListener('scroll', function () {
+        els.codeGutter.scrollTop = els.writeEditor.scrollTop;
+      });
+
+      els.writeEditor.addEventListener('click', updateCursorIndicator);
+      els.writeEditor.addEventListener('keyup', updateCursorIndicator);
+
+      els.writeEditor.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          updateWritingProgress(true, true);
+        }
+      });
+
+      els.btnWriteCheck.addEventListener('click', function () {
+        updateWritingProgress(true, true);
+      });
+
+      els.writeAutoCompile.addEventListener('change', function () {
+        if (els.writeAutoCompile.checked) {
+          renderPdfPane();
+        }
+      });
+
+      els.pdfViewUser.addEventListener('click', function () {
+        pdfViewMode = 'user';
+        renderPdfPane();
+      });
+
+      els.pdfViewRef.addEventListener('click', function () {
+        pdfViewMode = 'ref';
+        renderPdfPane();
+      });
+
+      els.btnZoomOut.addEventListener('click', function () {
+        pdfZoom = Math.max(80, pdfZoom - 10);
+        applyPdfZoom();
+      });
+
+      els.btnZoomIn.addEventListener('click', function () {
+        pdfZoom = Math.min(130, pdfZoom + 10);
+        applyPdfZoom();
+      });
+
+      els.btnWriteReset.addEventListener('click', function () {
+        els.writeEditor.value = '';
+        writeCompletedThisRun = false;
+        pdfViewMode = 'ref';
+        updateWritingProgress(false, true);
+        els.writeEditor.focus();
+      });
+
+      els.btnWriteNext.addEventListener('click', function () {
+        if (activePaperIdx < PAPER_EXCERPTS.length - 1) {
+          loadPaperExcerpt(activePaperIdx + 1);
+          els.writeEditor.focus();
+        }
+      });
+
+      // Export JSON
+      els.btnExport.addEventListener('click', function () {
+        const json = JSON.stringify(appState, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'texttype-backup-' + localDateStr(Date.now()) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        els.dataMsg.className = 'data-msg is-ok';
+        els.dataMsg.textContent = 'Đã xuất tệp sao lưu JSON.';
+      });
+
+      // Import JSON
+      els.btnImport.addEventListener('click', function () {
+        els.importFile.value = '';
+        els.importFile.click();
+      });
+
+      els.importFile.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            const check = validateImportPayload(parsed);
+            if (!check.ok) {
+              els.dataMsg.className = 'data-msg is-err';
+              els.dataMsg.textContent = check.error;
+              return;
+            }
+            appState = mergeSeedCards(parsed, Date.now());
+            saveState(appState);
+            currentCardId = null;
+            updateHeaderCounts();
+            renderDataTab();
+            els.dataMsg.className = 'data-msg is-ok';
+            els.dataMsg.textContent = 'Đã nhập dữ liệu thành công (' + Object.keys(appState.cards).length + ' thẻ).';
+          } catch (_err) {
+            els.dataMsg.className = 'data-msg is-err';
+            els.dataMsg.textContent = 'Không thể đọc tệp JSON. Vui lòng kiểm tra định dạng.';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset with confirm
+      els.btnReset.addEventListener('click', function () {
+        els.resetConfirm.hidden = false;
+        els.dataMsg.textContent = '';
+        els.btnResetCancel.focus();
+      });
+
+      els.btnResetCancel.addEventListener('click', function () {
+        els.resetConfirm.hidden = true;
+      });
+
+      els.btnResetConfirm.addEventListener('click', function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_e) {
+          // ignore
+        }
+        appState = mergeSeedCards(null, Date.now());
+        saveState(appState);
+        currentCardId = null;
+        els.resetConfirm.hidden = true;
+        updateHeaderCounts();
+        renderDataTab();
+        els.dataMsg.className = 'data-msg is-ok';
+        els.dataMsg.textContent = 'Đã đặt lại toàn bộ dữ liệu về mặc định.';
+      });
+
+      // --- Initial boot ---
+      if (typeof katex === 'undefined') {
+        els.katexWarning.hidden = false;
+      }
+      loadNextCard();
+    })();
+  </script>
+</body>
+</html>
