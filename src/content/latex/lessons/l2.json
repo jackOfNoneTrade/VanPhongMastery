@@ -1,0 +1,138 @@
+{
+  "level": 2,
+  "lessons": [
+    {
+      "id": "l2-01-inline-display-greek",
+      "level": 2,
+      "title": "Toán trong dòng, khối và Chữ cái Hy Lạp",
+      "summary": "Phân biệt chế độ toán inline ($...$) với display (\\[...\\]) và ghi nhớ các lệnh chữ Hy Lạp thường gặp.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "LaTeX có hai chế độ hiển thị công thức toán:\n- **Trong dòng (inline)**: đặt giữa `$ ... $` (hoặc `\\( ... \\)`). Công thức nằm gọn chung dòng với chữ văn bản.\n- **Tách khối (display)**: đặt giữa `\\[ ... \\]` (hoặc môi trường `equation`). Công thức được căn giữa riêng một dòng và hiển thị lớn hơn.\n\n**Chữ cái Hy Lạp** được viết bằng dấu gạch chéo ngược kèm tên tiếng Anh: chữ thường bắt đầu bằng chữ thường (`\\alpha`, `\\beta`, `\\gamma`, `\\theta`, `\\lambda`, `\\pi`, `\\sigma`, `\\omega`), còn chữ hoa viết hoa chữ cái đầu (`\\Delta`, `\\Sigma`, `\\Omega`)."
+        },
+        {
+          "type": "code",
+          "caption": "So sánh cách viết inline và display trong văn bản LaTeX",
+          "latex": "Với góc $\\theta$ và hệ số $\\lambda$, ta có biểu thức:\n\\[\n  \\alpha + \\beta = \\gamma\n\\]"
+        },
+        {
+          "type": "mathDemo",
+          "latex": "\\begin{gathered} \\alpha, \\beta, \\gamma, \\delta, \\varepsilon, \\theta, \\lambda, \\mu, \\pi, \\sigma, \\varphi, \\omega \\\\ \\Delta, \\Sigma, \\Omega \\end{gathered}",
+          "display": true,
+          "caption": "Các chữ cái Hy Lạp thường và hoa phổ biến nhất trong tài liệu toán & kỹ thuật."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 1: Gõ đẳng thức tổng ba góc bằng chữ cái Hy Lạp thường.",
+          "starter": "\\alpha + ",
+          "goalLatex": "\\alpha + \\beta = \\gamma",
+          "hint": "Sử dụng ba lệnh \\alpha, \\beta và \\gamma: \\alpha + \\beta = \\gamma."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 2: Kết hợp chữ Hy Lạp hoa \\Delta và chữ thường \\pi, \\omega.",
+          "starter": "\\Delta = ",
+          "goalLatex": "\\Delta = 2\\pi\\omega",
+          "hint": "Viết \\Delta = 2\\pi\\omega (lưu ý chữ D viết hoa trong \\Delta)."
+        }
+      ]
+    },
+    {
+      "id": "l2-02-scripts-operators",
+      "level": 2,
+      "title": "Chỉ số trên, chỉ số dưới và Toán tử",
+      "summary": "Dùng ^ và _ kết hợp nhóm ngoặc nhọn {...}, đồng thời nắm chắc các toán tử số học cơ bản.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Trong LaTeX:\n- **Chỉ số trên (lũy thừa)**: dùng dấu `^`, ví dụ `x^2`.\n- **Chỉ số dưới**: dùng dấu `_`, ví dụ `a_n`.\n- **Quy tắc quan trọng**: nếu chỉ số dài từ 2 ký tự trở lên, **bắt buộc** bọc trong `{...}` (ví dụ `a_{n+1}` hoặc `2^{10}`). Nếu viết `a_n+1`, chỉ mỗi chữ `n` xuống dưới!\n\nBạn có thể kết hợp đồng thời cả hai chỉ số trên cùng một biến: `x_{i}^{2}` hoặc `x^{2}_{i}`.\n\n**Các toán tử hai ngôi thông dụng**:\n- Cộng trừ: `+`, `-`, `\\pm` (±), `\\mp` (∓).\n- Nhân và chia: `\\times` (×), `\\cdot` (·), `\\div` (÷).\n- Hợp hàm: `\\circ` (∘)."
+        },
+        {
+          "type": "mathDemo",
+          "latex": "\\begin{gathered} a_{n+1} = a_{n} + d, \\quad x_{i}^{2} \\pm y_{i}^{2} = r^{2} \\\\ u \\cdot v = a \\times b \\end{gathered}",
+          "display": true,
+          "caption": "Chỉ số trên/dưới kết hợp với các toán tử \\pm, \\cdot và \\times."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 1: Viết công thức truy hồi cấp số cộng với chỉ số n+1.",
+          "starter": "a_{n+1} = ",
+          "goalLatex": "a_{n+1} = a_{n} + d",
+          "hint": "Nhớ bọc n+1 trong ngoặc nhọn: a_{n+1} = a_{n} + d."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 2: Kết hợp chỉ số trên, chỉ số dưới và toán tử \\pm.",
+          "starter": "x_{1}^{2} ",
+          "goalLatex": "x_{1}^{2} \\pm y_{2}^{2}",
+          "hint": "Dùng \\pm cho dấu cộng trừ: x_{1}^{2} \\pm y_{2}^{2}."
+        }
+      ]
+    },
+    {
+      "id": "l2-03-relations-arrows",
+      "level": 2,
+      "title": "Ký hiệu quan hệ và Mũi tên",
+      "summary": "Diễn đạt so sánh, xấp xỉ, đồng dư và các phép suy luận, ánh xạ bằng hệ thống ký hiệu chuẩn.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "**Nhóm ký hiệu quan hệ (so sánh)**:\n- `\\leq` (hoặc `\\le`): nhỏ hơn hoặc bằng (≤).\n- `\\geq` (hoặc `\\ge`): lớn hơn hoặc bằng (≥).\n- `\\neq` (hoặc `\\ne`): khác (≠).\n- `\\approx`: xấp xỉ (≈), `\\equiv`: đồng nhất / đồng dư (≡), `\\sim`: tương đương tiệm cận (∼).\n\n**Nhóm mũi tên**:\n- Mũi tên đơn (hàm số, giới hạn): `\\to` hoặc `\\rightarrow` (→), `\\leftarrow` (←), `\\mapsto` (↦).\n- Mũi tên kép (suy luận logic): `\\Rightarrow` (⇒), `\\Leftarrow` (⇐), `\\iff` (⟺)."
+        },
+        {
+          "type": "mathDemo",
+          "latex": "\\begin{gathered} a \\leq b < c \\neq d \\\\ f: x \\mapsto x^{2}, \\quad P \\Rightarrow Q \\iff R \\end{gathered}",
+          "display": true,
+          "caption": "Quan hệ bất đẳng thức, ký hiệu ánh xạ \\mapsto và suy luận \\Rightarrow, \\iff."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 1: Viết chuỗi quan hệ có dấu nhỏ hơn hoặc bằng và dấu khác.",
+          "starter": "a ",
+          "goalLatex": "a \\leq b \\neq c",
+          "hint": "Dùng \\leq (hoặc \\le) và \\neq (hoặc \\ne): a \\leq b \\neq c."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 2: Viết biểu thức suy ra và tương đương bằng mũi tên kép.",
+          "starter": "P ",
+          "goalLatex": "P \\Rightarrow Q \\iff R",
+          "hint": "Chú ý chữ R viết hoa trong \\Rightarrow và lệnh \\iff: P \\Rightarrow Q \\iff R."
+        }
+      ]
+    },
+    {
+      "id": "l2-04-sets-logic",
+      "level": 2,
+      "title": "Tập hợp và Ký hiệu logic",
+      "summary": "Biểu diễn quan hệ phần tử, phép toán tập hợp và mệnh đề lượng từ chuẩn xác trong LaTeX.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "**Ký hiệu tập hợp**:\n- Thuộc / không thuộc: `\\in` (∈), `\\notin` (∉).\n- Tập con: `\\subset` (⊂), `\\subseteq` (⊆).\n- Phép toán: `\\cup` (hợp ∪), `\\cap` (giao ∩), `\\setminus` (hiệu \\), `\\emptyset` (tập rỗng ∅).\n\n**Ký hiệu logic và lượng từ**:\n- Lượng từ: `\\forall` (với mọi ∀), `\\exists` (tồn tại ∃).\n- Phép nối mệnh đề: `\\land` (và ∧), `\\lor` (hoặc ∨), `\\neg` (phủ định ¬)."
+        },
+        {
+          "type": "mathDemo",
+          "latex": "\\begin{gathered} x \\in A \\cap B \\subseteq A \\cup B \\\\ \\forall x \\in A, \\; \\exists y \\in B : (P \\land Q) \\lor \\neg R \\end{gathered}",
+          "display": true,
+          "caption": "Minh họa kết hợp tập hợp và mệnh đề logic trong một phát biểu toán học."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 1: Diễn đạt phần tử x thuộc giao của tập A và B.",
+          "starter": "x ",
+          "goalLatex": "x \\in A \\cap B",
+          "hint": "Dùng \\in cho 'thuộc' và \\cap cho 'giao': x \\in A \\cap B."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Thực hành 2: Viết mệnh đề 'với mọi x, P và không Q'.",
+          "starter": "\\forall x, ",
+          "goalLatex": "\\forall x, P \\land \\neg Q",
+          "hint": "Dùng \\forall, \\land (hoặc \\wedge) và \\neg: \\forall x, P \\land \\neg Q."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "level": 1,
+  "lessons": [
+    {
+      "id": "l1-01-documentclass-preamble",
+      "level": 1,
+      "title": "Lớp tài liệu và Preamble",
+      "summary": "Hiểu khung tối thiểu của một tệp .tex: khai báo \\documentclass, nạp gói lệnh trong preamble và thân tài liệu.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Mọi tài liệu LaTeX đều gồm hai phần rõ ràng: **Preamble** (phần khai báo cấu hình nằm trước `\\begin{document}`) và **Thân tài liệu** (nội dung hiển thị nằm giữa `\\begin{document}` và `\\end{document}`).\n\nDòng đầu tiên luôn là lệnh `\\documentclass[tùy chọn]{lớp}`. Các lớp phổ biến nhất gồm:\n- `article`: báo cáo ngắn, bài tập, bài báo khoa học.\n- `report`: báo cáo dài có chương (`\\chapter`), luận văn.\n- `book`: sách hai mặt, có phần mục lục và phụ lục đầy đủ.\n- `beamer`: bài trình chiếu (slide)."
+        },
+        {
+          "type": "code",
+          "caption": "Khung tối thiểu của một tệp LaTeX hoàn chỉnh",
+          "latex": "\\documentclass[12pt,a4paper]{article}\n\n% --- Preamble: khai báo gói lệnh ---\n\\usepackage[utf8]{inputenc}\n\\usepackage{amsmath, amssymb}\n\n\\begin{document}\nXin chào LaTeX! Công thức nổi tiếng: $E = mc^{2}$.\n\\end{document}"
+        },
+        {
+          "type": "text",
+          "markdown": "Trong phần **Preamble**, bạn dùng `\\usepackage{...}` để bật thêm tính năng như `amsmath` (căn lề công thức), `amssymb` (ký hiệu tập hợp) hoặc `geometry` (căn lề trang). Tuyệt đối không viết văn bản nội dung ở vùng preamble."
+        },
+        {
+          "type": "mathDemo",
+          "latex": "E = mc^{2}",
+          "display": true,
+          "caption": "Khi biên dịch, biểu thức đặt trong chế độ toán ở thân tài liệu sẽ hiển thị sắc nét như sau."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Gõ lại công thức minh họa nằm trong thân tài liệu ở trên.",
+          "starter": "E = ",
+          "goalLatex": "E = mc^{2}",
+          "hint": "Dùng dấu mũ ^ cho số mũ: E = mc^{2} (hoặc E = mc^2 đều tương đương)."
+        }
+      ]
+    },
+    {
+      "id": "l1-02-title-abstract",
+      "level": 1,
+      "title": "Tiêu đề, Tác giả, Ngày và Tóm tắt",
+      "summary": "Khai báo siêu dữ liệu bài viết bằng \\title, \\author, \\date, xuất khối tiêu đề bằng \\maketitle và viết môi trường abstract.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Để tài liệu có phần đầu trang chuẩn học thuật mà không cần tự căn giữa thủ công, bạn khai báo ba lệnh siêu dữ liệu trong preamble:\n- `\\title{...}`: tên bài báo hoặc báo cáo.\n- `\\author{...}`: tên tác giả (dùng `\\and` để ngăn cách nhiều tác giả).\n- `\\date{...}`: ngày tháng (để `\\today` để tự lấy ngày biên dịch, hoặc `\\date{}` để ẩn ngày).\n\nNgay sau `\\begin{document}`, gọi `\\maketitle` để LaTeX tự dàn trang khối tiêu đề, tiếp theo là môi trường `\\begin{abstract} ... \\end{abstract}` cho đoạn tóm tắt."
+        },
+        {
+          "type": "code",
+          "caption": "Khai báo tiêu đề và đoạn tóm tắt trong lớp article",
+          "latex": "\\documentclass[11pt,a4paper]{article}\n\\usepackage{amsmath}\n\n\\title{Báo cáo phân tích dữ liệu bán hàng Quý IV}\n\\author{Nguyễn Minh Anh}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nBáo cáo trình bày mô hình hồi quy tuyến tính $y = ax + b$\nnhằm dự báo doanh thu theo từng nhóm sản phẩm.\n\\end{abstract}\n\\end{document}"
+        },
+        {
+          "type": "mathDemo",
+          "latex": "y = ax + b",
+          "display": false,
+          "caption": "Công thức tuyến tính xuất hiện gọn gàng ngay trong đoạn tóm tắt (abstract)."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Nhập công thức mô hình tuyến tính xuất hiện trong đoạn abstract.",
+          "starter": "y = ",
+          "goalLatex": "y = ax + b",
+          "hint": "Gõ chính xác: y = ax + b (khoảng trắng thừa hay thiếu đều được bỏ qua khi chuẩn hóa)."
+        }
+      ]
+    },
+    {
+      "id": "l1-03-sections-lists-comments",
+      "level": 1,
+      "title": "Phân mục, Danh sách và Chú thích",
+      "summary": "Chia cấu trúc văn bản bằng \\section, trình bày ý bằng itemize/enumerate và ghi chú mã nguồn với ký tự %.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "LaTeX tự động đánh số và tạo mục lục dựa trên các lệnh phân cấp:\n- `\\section{...}`: mục lớn (1, 2, 3...). Thêm dấu sao `\\section*{...}` nếu không muốn đánh số.\n- `\\subsection{...}` và `\\subsubsection{...}`: mục con (1.1, 1.1.1).\n\nĐể liệt kê ý, dùng hai môi trường chuẩn với mỗi dòng bắt đầu bằng `\\item`:\n- `itemize`: danh sách gạch đầu dòng (không thứ tự).\n- `enumerate`: danh sách đánh số tự động (1, 2, 3...).\n\nMọi nội dung đứng sau ký tự `%` trên cùng một dòng đều là **chú thích (comment)** và sẽ bị trình biên dịch bỏ qua. Nếu muốn in ký tự phần trăm thật, hãy viết `\\%`."
+        },
+        {
+          "type": "code",
+          "caption": "Kết hợp phân mục, danh sách có thứ tự/không thứ tự và chú thích %",
+          "latex": "\\section{Mục tiêu báo cáo}\n% Dòng này là chú thích, không hiển thị trên PDF\nBáo cáo tăng trưởng đạt 15\\% so với quý trước nhờ các yếu tố:\n\n\\begin{itemize}\n  \\item Chuẩn hóa quy trình tổng hợp số liệu.\n  \\item Tự động hóa biểu mẫu tính tổng $S = a + b + c$.\n\\end{itemize}\n\n\\subsection{Các bước triển khai}\n\\begin{enumerate}\n  \\item Thu thập dữ liệu thô.\n  \\item Kiểm tra sai số và xuất báo cáo.\n\\end{enumerate}"
+        },
+        {
+          "type": "mathDemo",
+          "latex": "S = a + b + c",
+          "display": true,
+          "caption": "Biểu thức tính tổng trong danh sách itemize."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Gõ biểu thức tính tổng S = a + b + c (bạn có thể thử thêm chú thích % ở cuối dòng).",
+          "starter": "S = a + ",
+          "goalLatex": "S = a + b + c",
+          "hint": "Hoàn thiện vế phải thành S = a + b + c. Phần chú thích sau dấu % sẽ tự động được bỏ qua."
+        }
+      ]
+    }
+  ]
+}

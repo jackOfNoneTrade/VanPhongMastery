@@ -1,0 +1,354 @@
+[
+  {
+    "id": "c-l3-01",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\sum_{k=1}^{n} k",
+    "back": "\\sum_{k=1}^{n} k",
+    "tags": ["tổng-tích", "tổng sigma từ 1 đến n"]
+  },
+  {
+    "id": "c-l3-02",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\prod_{i=1}^{n} a_{i}",
+    "back": "\\prod_{i=1}^{n} a_{i}",
+    "tags": ["tổng-tích", "tích pi"]
+  },
+  {
+    "id": "c-l3-03",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\int_{0}^{1} x^{2} dx",
+    "back": "\\int_{0}^{1} x^{2} dx",
+    "tags": ["giải-tích", "tích phân xác định"]
+  },
+  {
+    "id": "c-l3-04",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\iint_{D} f dA",
+    "back": "\\iint_{D} f dA",
+    "tags": ["giải-tích", "tích phân bội hai"]
+  },
+  {
+    "id": "c-l3-05",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\oint_{C} F dr",
+    "back": "\\oint_{C} F dr",
+    "tags": ["giải-tích", "tích phân đường cong kín"]
+  },
+  {
+    "id": "c-l3-06",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+    "back": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+    "tags": ["giải-tích", "giới hạn cơ bản"]
+  },
+  {
+    "id": "c-l3-07",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\frac{\\partial f}{\\partial x}",
+    "back": "\\frac{\\partial f}{\\partial x}",
+    "tags": ["giải-tích", "đạo hàm riêng"]
+  },
+  {
+    "id": "c-l3-08",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\nabla f",
+    "back": "\\nabla f",
+    "tags": ["giải-tích", "toán tử gradient"]
+  },
+  {
+    "id": "c-l3-09",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathbb{R}",
+    "back": "\\mathbb{R}",
+    "tags": ["kiểu-chữ", "tập số thực"]
+  },
+  {
+    "id": "c-l3-10",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathbb{Z}",
+    "back": "\\mathbb{Z}",
+    "tags": ["kiểu-chữ", "tập số nguyên"]
+  },
+  {
+    "id": "c-l3-11",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathbb{N}",
+    "back": "\\mathbb{N}",
+    "tags": ["kiểu-chữ", "tập số tự nhiên"]
+  },
+  {
+    "id": "c-l3-12",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathbb{C}",
+    "back": "\\mathbb{C}",
+    "tags": ["kiểu-chữ", "tập số phức"]
+  },
+  {
+    "id": "c-l3-13",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathcal{O}(n \\log n)",
+    "back": "\\mathcal{O}(n \\log n)",
+    "tags": ["kiểu-chữ", "độ phức tạp O lớn"]
+  },
+  {
+    "id": "c-l3-14",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\mathbf{v}",
+    "back": "\\mathbf{v}",
+    "tags": ["vectơ", "vectơ in đậm"]
+  },
+  {
+    "id": "c-l3-15",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\vec{v}",
+    "back": "\\vec{v}",
+    "tags": ["vectơ", "mũ mũi tên vectơ"]
+  },
+  {
+    "id": "c-l3-16",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\overline{AB}",
+    "back": "\\overline{AB}",
+    "tags": ["ký-hiệu", "gạch ngang trên đoạn thẳng"]
+  },
+  {
+    "id": "c-l3-17",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\hat{x}",
+    "back": "\\hat{x}",
+    "tags": ["ký-hiệu", "dấu mũ ước lượng"]
+  },
+  {
+    "id": "c-l3-18",
+    "level": 3,
+    "kind": "symbol2cmd",
+    "front": "\\binom{n}{k}",
+    "back": "\\binom{n}{k}",
+    "tags": ["tổ-hợp", "hệ số nhị thức"]
+  },
+  {
+    "id": "c-l3-19",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+    "back": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+    "tags": ["ma-trận", "ma trận ngoặc tròn"]
+  },
+  {
+    "id": "c-l3-20",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}",
+    "back": "\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}",
+    "tags": ["ma-trận", "ma trận ngoặc vuông"]
+  },
+  {
+    "id": "c-l3-21",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}",
+    "back": "\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}",
+    "tags": ["ma-trận", "định thức ma trận"]
+  },
+  {
+    "id": "c-l3-22",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}",
+    "back": "\\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}",
+    "tags": ["hàm-số", "hàm từng khúc"]
+  },
+  {
+    "id": "c-l3-23",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\left[ \\frac{a}{b} \\right]",
+    "back": "\\left[ \\frac{a}{b} \\right]",
+    "tags": ["ngoặc", "ngoặc vuông co giãn"]
+  },
+  {
+    "id": "c-l3-24",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\left| x - a \\right|",
+    "back": "\\left| x - a \\right|",
+    "tags": ["ngoặc", "giá trị tuyệt đối"]
+  },
+  {
+    "id": "c-l3-25",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}",
+    "back": "\\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}",
+    "tags": ["biểu-thức", "công thức nghiệm bậc hai"]
+  },
+  {
+    "id": "c-l3-26",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "e^{i\\pi} + 1 = 0",
+    "back": "e^{i\\pi} + 1 = 0",
+    "tags": ["biểu-thức", "đồng nhất thức Euler"]
+  },
+  {
+    "id": "c-l3-27",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\sum_{n=0}^{\\infty} \\frac{x^{n}}{n!}",
+    "back": "\\sum_{n=0}^{\\infty} \\frac{x^{n}}{n!}",
+    "tags": ["tổng-tích", "chuỗi hàm mũ"]
+  },
+  {
+    "id": "c-l3-28",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\int_{-\\infty}^{\\infty} e^{-x^{2}} dx",
+    "back": "\\int_{-\\infty}^{\\infty} e^{-x^{2}} dx",
+    "tags": ["giải-tích", "tích phân Gauss"]
+  },
+  {
+    "id": "c-l3-29",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{n}",
+    "back": "\\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{n}",
+    "tags": ["giải-tích", "giới hạn số e"]
+  },
+  {
+    "id": "c-l3-30",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\frac{d^{2}y}{dx^{2}}",
+    "back": "\\frac{d^{2}y}{dx^{2}}",
+    "tags": ["giải-tích", "đạo hàm cấp hai"]
+  },
+  {
+    "id": "c-l3-31",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\| x \\|_{2}",
+    "back": "\\| x \\|_{2}",
+    "tags": ["vectơ", "chuẩn Euclid L2"]
+  },
+  {
+    "id": "c-l3-32",
+    "level": 3,
+    "kind": "cmd2symbol",
+    "front": "\\text{với mọi } x > 0",
+    "back": "\\text{với mọi } x > 0",
+    "tags": ["kiểu-chữ", "chữ thường trong công thức"]
+  },
+  {
+    "id": "c-l3-33",
+    "level": 3,
+    "kind": "cloze",
+    "front": "_____{k=1}^{n} k^{2}",
+    "back": "\\sum",
+    "tags": ["tổng-tích", "lệnh tổng sigma"]
+  },
+  {
+    "id": "c-l3-34",
+    "level": 3,
+    "kind": "cloze",
+    "front": "_____{i=1}^{n} a_{i}",
+    "back": "\\prod",
+    "tags": ["tổng-tích", "lệnh tích pi"]
+  },
+  {
+    "id": "c-l3-35",
+    "level": 3,
+    "kind": "cloze",
+    "front": "_____{0}^{1} x^{2} dx",
+    "back": "\\int",
+    "tags": ["giải-tích", "lệnh tích phân"]
+  },
+  {
+    "id": "c-l3-36",
+    "level": 3,
+    "kind": "cloze",
+    "front": "_____{x \\to 0} \\frac{\\sin x}{x}",
+    "back": "\\lim",
+    "tags": ["giải-tích", "lệnh giới hạn"]
+  },
+  {
+    "id": "c-l3-37",
+    "level": 3,
+    "kind": "cloze",
+    "front": "\\frac{____ f}{\\partial x}",
+    "back": "\\partial",
+    "tags": ["giải-tích", "ký hiệu đạo hàm riêng"]
+  },
+  {
+    "id": "c-l3-38",
+    "level": 3,
+    "kind": "cloze",
+    "front": "____ f(x, y)",
+    "back": "\\nabla",
+    "tags": ["giải-tích", "toán tử gradient"]
+  },
+  {
+    "id": "c-l3-39",
+    "level": 3,
+    "kind": "cloze",
+    "front": "x \\in ____{R}",
+    "back": "\\mathbb",
+    "tags": ["kiểu-chữ", "chữ tập hợp nét đôi"]
+  },
+  {
+    "id": "c-l3-40",
+    "level": 3,
+    "kind": "cloze",
+    "front": "\\begin{____} a & b \\\\ c & d \\end{pmatrix}",
+    "back": "pmatrix",
+    "tags": ["ma-trận", "tên môi trường ma trận ngoặc tròn"]
+  },
+  {
+    "id": "c-l3-41",
+    "level": 3,
+    "kind": "cloze",
+    "front": "\\begin{____} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases}",
+    "back": "cases",
+    "tags": ["hàm-số", "tên môi trường hàm từng khúc"]
+  },
+  {
+    "id": "c-l3-42",
+    "level": 3,
+    "kind": "cloze",
+    "front": "____( \\frac{a}{b} \\right)",
+    "back": "\\left",
+    "tags": ["ngoặc", "mở ngoặc co giãn tự động"]
+  },
+  {
+    "id": "c-l3-43",
+    "level": 3,
+    "kind": "cloze",
+    "front": "____{n}{k}",
+    "back": "\\binom",
+    "tags": ["tổ-hợp", "hệ số nhị thức C(n,k)"]
+  },
+  {
+    "id": "c-l3-44",
+    "level": 3,
+    "kind": "cloze",
+    "front": "____{n}",
+    "back": "\\sqrt",
+    "tags": ["biểu-thức", "lệnh căn bậc hai"]
+  }
+]

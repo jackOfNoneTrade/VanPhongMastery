@@ -1,0 +1,79 @@
+{
+  "level": 4,
+  "lessons": [
+    {
+      "id": "l4-amsthm-env",
+      "level": 4,
+      "title": "Định lý, bổ đề và chứng minh với amsthm",
+      "summary": "Khai báo theorem, lemma, definition và trình bày chứng minh gọn bằng proof.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Gói `amsthm` là chuẩn mực để viết bài báo toán và khoa học máy tính. Bạn khai báo các môi trường ở preamble bằng `\\newtheorem{tên}{Nhãn hiển thị}`.\n\nCó 3 kiểu định dạng sẵn qua `\\theoremstyle`: `plain` (chữ nghiêng, dùng cho Định lý/Bổ đề/Mệnh đề), `definition` (chữ đứng, dùng cho Định nghĩa/Ví dụ), và `remark` (tiêu đề nghiêng, dùng cho Nhận xét). Môi trường `proof` tự động thêm ô vuông QED ở cuối; nếu chứng minh kết thúc bằng công thức display, đặt `\\qedhere` ở cuối công thức."
+        },
+        {
+          "type": "code",
+          "caption": "Khai báo amsthm ở preamble và sử dụng trong bài",
+          "latex": "\\usepackage{amsmath, amssymb, amsthm}\n\n\\theoremstyle{plain}\n\\newtheorem{theorem}{Định lý}[section]\n\\newtheorem{lemma}[theorem]{Bổ đề}\n\n\\theoremstyle{definition}\n\\newtheorem{definition}[theorem]{Định nghĩa}\n\n\\begin{theorem}[Pythagore]\n  Trong tam giác vuông có hai cạnh góc vuông $a, b$ và cạnh huyền $c$:\n  \\[ a^2 + b^2 = c^2. \\]\n\\end{theorem}\n\\begin{proof}\n  Xây dựng hình vuông cạnh $a+b$ và so sánh diện tích bốn tam giác vuông.\n\\end{proof}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "a^2 + b^2 = c^2 \\implies c = \\sqrt{a^2 + b^2}",
+          "caption": "Công thức minh họa nội dung Định lý Pythagore."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức kết luận của định lý Pythagore: a^2 + b^2 = c^2.",
+          "starter": "a^2 + b^2 = ",
+          "goalLatex": "a^2 + b^2 = c^2",
+          "hint": "Hoàn thiện vế phải bằng c^2."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết mệnh đề giới hạn dãy hội tụ trong bổ đề: lim khi n tiến tới vô cùng của a_n bằng L.",
+          "starter": "\\lim_{n \\to \\infty} ",
+          "goalLatex": "\\lim_{n \\to \\infty} a_n = L",
+          "hint": "Thêm a_n = L ngay sau lệnh \\lim_{n \\to \\infty}."
+        }
+      ]
+    },
+    {
+      "id": "l4-label-ref",
+      "level": 4,
+      "title": "Gắn nhãn \\label và tham chiếu chéo \\ref, \\eqref",
+      "summary": "Đặt tên nhãn nhất quán cho mục, định lý, phương trình và tham chiếu tự động.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Đừng bao giờ đánh số thủ công kiểu \"Xem Phương trình (3)\". Thay vào đó, đặt `\\label{tiền-tố:tên}` ngay sau `\\section`, `\\caption` hoặc bên trong `equation`/`theorem`, rồi gọi lại bằng `\\ref{...}` (trả về số) hoặc `\\eqref{...}` (của `amsmath`, tự bọc cặp ngoặc tròn `(3)`).\n\nQuy ước tiền tố phổ biến giúp tránh trùng nhãn: `sec:` cho mục, `eq:` cho phương trình, `thm:` cho định lý, `fig:` cho hình, `tab:` cho bảng. Lưu ý: LaTeX cần biên dịch **2 lượt** để cập nhật đúng toàn bộ số tham chiếu."
+        },
+        {
+          "type": "code",
+          "caption": "Gắn nhãn và tham chiếu phương trình + định lý",
+          "latex": "\\begin{equation}\\label{eq:energy}\n  E = mc^2\n\\end{equation}\n\nTheo phương trình~\\eqref{eq:energy} trong Mục~\\ref{sec:intro},\nnăng lượng tỉ lệ thuận với khối lượng nghỉ $m$."
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}",
+          "caption": "Phương trình định nghĩa đạo hàm thường được gắn nhãn \\label{eq:deriv}."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức năng lượng Einstein E = mc^2 (thường gắn nhãn eq:energy).",
+          "starter": "E = ",
+          "goalLatex": "E = mc^2",
+          "hint": "Gõ mc^2 sau dấu bằng."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết định nghĩa đạo hàm f'(x) bằng giới hạn thương sai phân khi h tiến tới 0.",
+          "starter": "f'(x) = \\lim_{h \\to 0} \\frac{}{h}",
+          "goalLatex": "f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}",
+          "hint": "Điền f(x+h) - f(x) vào tử số của \\frac."
+        }
+      ]
+    }
+  ]
+}

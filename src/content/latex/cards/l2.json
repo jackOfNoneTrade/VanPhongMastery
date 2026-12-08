@@ -1,0 +1,386 @@
+[
+  {
+    "id": "c-l2-01",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\alpha",
+    "back": "\\alpha",
+    "tags": ["hy-lạp", "chữ alpha thường"]
+  },
+  {
+    "id": "c-l2-02",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\beta",
+    "back": "\\beta",
+    "tags": ["hy-lạp", "chữ beta thường"]
+  },
+  {
+    "id": "c-l2-03",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\gamma",
+    "back": "\\gamma",
+    "tags": ["hy-lạp", "chữ gamma thường"]
+  },
+  {
+    "id": "c-l2-04",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\delta",
+    "back": "\\delta",
+    "tags": ["hy-lạp", "chữ delta thường"]
+  },
+  {
+    "id": "c-l2-05",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\varepsilon",
+    "back": "\\varepsilon",
+    "tags": ["hy-lạp", "chữ varepsilon"]
+  },
+  {
+    "id": "c-l2-06",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\theta",
+    "back": "\\theta",
+    "tags": ["hy-lạp", "chữ theta"]
+  },
+  {
+    "id": "c-l2-07",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\lambda",
+    "back": "\\lambda",
+    "tags": ["hy-lạp", "chữ lambda"]
+  },
+  {
+    "id": "c-l2-08",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\mu",
+    "back": "\\mu",
+    "tags": ["hy-lạp", "chữ mu"]
+  },
+  {
+    "id": "c-l2-09",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\pi",
+    "back": "\\pi",
+    "tags": ["hy-lạp", "số pi"]
+  },
+  {
+    "id": "c-l2-10",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\sigma",
+    "back": "\\sigma",
+    "tags": ["hy-lạp", "chữ sigma thường"]
+  },
+  {
+    "id": "c-l2-11",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\varphi",
+    "back": "\\varphi",
+    "tags": ["hy-lạp", "chữ varphi"]
+  },
+  {
+    "id": "c-l2-12",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\omega",
+    "back": "\\omega",
+    "tags": ["hy-lạp", "chữ omega thường"]
+  },
+  {
+    "id": "c-l2-13",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\Delta",
+    "back": "\\Delta",
+    "tags": ["hy-lạp", "Delta viết hoa"]
+  },
+  {
+    "id": "c-l2-14",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\Sigma",
+    "back": "\\Sigma",
+    "tags": ["hy-lạp", "Sigma viết hoa"]
+  },
+  {
+    "id": "c-l2-15",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\Omega",
+    "back": "\\Omega",
+    "tags": ["hy-lạp", "Omega viết hoa"]
+  },
+  {
+    "id": "c-l2-16",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\pm",
+    "back": "\\pm",
+    "tags": ["toán-tử", "cộng trừ"]
+  },
+  {
+    "id": "c-l2-17",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\times",
+    "back": "\\times",
+    "tags": ["toán-tử", "dấu nhân chéo"]
+  },
+  {
+    "id": "c-l2-18",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\cdot",
+    "back": "\\cdot",
+    "tags": ["toán-tử", "dấu chấm nhân"]
+  },
+  {
+    "id": "c-l2-19",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\leq",
+    "back": "\\leq",
+    "tags": ["quan-hệ", "nhỏ hơn hoặc bằng"]
+  },
+  {
+    "id": "c-l2-20",
+    "level": 2,
+    "kind": "symbol2cmd",
+    "front": "\\neq",
+    "back": "\\neq",
+    "tags": ["quan-hệ", "dấu khác"]
+  },
+  {
+    "id": "c-l2-21",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\geq",
+    "back": "\\geq",
+    "tags": ["quan-hệ", "lớn hơn hoặc bằng"]
+  },
+  {
+    "id": "c-l2-22",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\approx",
+    "back": "\\approx",
+    "tags": ["quan-hệ", "xấp xỉ"]
+  },
+  {
+    "id": "c-l2-23",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\equiv",
+    "back": "\\equiv",
+    "tags": ["quan-hệ", "đồng nhất / đồng dư"]
+  },
+  {
+    "id": "c-l2-24",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\sim",
+    "back": "\\sim",
+    "tags": ["quan-hệ", "tương đương tiệm cận"]
+  },
+  {
+    "id": "c-l2-25",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\propto",
+    "back": "\\propto",
+    "tags": ["quan-hệ", "tỷ lệ thuận"]
+  },
+  {
+    "id": "c-l2-26",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\perp",
+    "back": "\\perp",
+    "tags": ["quan-hệ", "vuông góc"]
+  },
+  {
+    "id": "c-l2-27",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\parallel",
+    "back": "\\parallel",
+    "tags": ["quan-hệ", "song song"]
+  },
+  {
+    "id": "c-l2-28",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\to",
+    "back": "\\to",
+    "tags": ["mũi-tên", "mũi tên phải"]
+  },
+  {
+    "id": "c-l2-29",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\mapsto",
+    "back": "\\mapsto",
+    "tags": ["mũi-tên", "ánh xạ phần tử"]
+  },
+  {
+    "id": "c-l2-30",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\Rightarrow",
+    "back": "\\Rightarrow",
+    "tags": ["mũi-tên", "suy ra"]
+  },
+  {
+    "id": "c-l2-31",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\iff",
+    "back": "\\iff",
+    "tags": ["mũi-tên", "khi và chỉ khi"]
+  },
+  {
+    "id": "c-l2-32",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\in",
+    "back": "\\in",
+    "tags": ["tập-hợp", "thuộc tập hợp"]
+  },
+  {
+    "id": "c-l2-33",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\notin",
+    "back": "\\notin",
+    "tags": ["tập-hợp", "không thuộc"]
+  },
+  {
+    "id": "c-l2-34",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\subseteq",
+    "back": "\\subseteq",
+    "tags": ["tập-hợp", "tập con"]
+  },
+  {
+    "id": "c-l2-35",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\cup",
+    "back": "\\cup",
+    "tags": ["tập-hợp", "hợp hai tập"]
+  },
+  {
+    "id": "c-l2-36",
+    "level": 2,
+    "kind": "cmd2symbol",
+    "front": "\\cap",
+    "back": "\\cap",
+    "tags": ["tập-hợp", "giao hai tập"]
+  },
+  {
+    "id": "c-l2-37",
+    "level": 2,
+    "kind": "cloze",
+    "front": "a ____ b",
+    "back": "\\leq",
+    "tags": ["quan-hệ", "nhỏ hơn hoặc bằng"]
+  },
+  {
+    "id": "c-l2-38",
+    "level": 2,
+    "kind": "cloze",
+    "front": "a ____ b",
+    "back": "\\geq",
+    "tags": ["quan-hệ", "lớn hơn hoặc bằng"]
+  },
+  {
+    "id": "c-l2-39",
+    "level": 2,
+    "kind": "cloze",
+    "front": "x ____ A",
+    "back": "\\in",
+    "tags": ["tập-hợp", "phần tử x thuộc tập A"]
+  },
+  {
+    "id": "c-l2-40",
+    "level": 2,
+    "kind": "cloze",
+    "front": "A ____ B",
+    "back": "\\subseteq",
+    "tags": ["tập-hợp", "A là tập con của B"]
+  },
+  {
+    "id": "c-l2-41",
+    "level": 2,
+    "kind": "cloze",
+    "front": "A ____ B",
+    "back": "\\cup",
+    "tags": ["tập-hợp", "hợp của A và B"]
+  },
+  {
+    "id": "c-l2-42",
+    "level": 2,
+    "kind": "cloze",
+    "front": "A ____ B",
+    "back": "\\cap",
+    "tags": ["tập-hợp", "giao của A và B"]
+  },
+  {
+    "id": "c-l2-43",
+    "level": 2,
+    "kind": "cloze",
+    "front": "P ____ Q",
+    "back": "\\Rightarrow",
+    "tags": ["logic", "P suy ra Q"]
+  },
+  {
+    "id": "c-l2-44",
+    "level": 2,
+    "kind": "cloze",
+    "front": "P ____ Q",
+    "back": "\\iff",
+    "tags": ["logic", "P tương đương Q"]
+  },
+  {
+    "id": "c-l2-45",
+    "level": 2,
+    "kind": "cloze",
+    "front": "____ x \\in A",
+    "back": "\\forall",
+    "tags": ["logic", "lượng từ với mọi"]
+  },
+  {
+    "id": "c-l2-46",
+    "level": 2,
+    "kind": "cloze",
+    "front": "____ y \\in B",
+    "back": "\\exists",
+    "tags": ["logic", "lượng từ tồn tại"]
+  },
+  {
+    "id": "c-l2-47",
+    "level": 2,
+    "kind": "cloze",
+    "front": "P ____ Q",
+    "back": "\\land",
+    "tags": ["logic", "phép hội (VÀ)"]
+  },
+  {
+    "id": "c-l2-48",
+    "level": 2,
+    "kind": "cloze",
+    "front": "____ P",
+    "back": "\\neg",
+    "tags": ["logic", "phủ định mệnh đề P"]
+  }
+]

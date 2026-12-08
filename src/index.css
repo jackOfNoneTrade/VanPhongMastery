@@ -1,1 +1,312 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Pixelify Sans", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --px-lime: #D0FFA4;
+  --px-night: #000181;
+  --px-violet: #E8A0FF;
+  --px-blue: #006EE9;
+  --px-sunny: #83E7FF;
+  --px-paper: #FAF8F5;
+  --px-error: #E5174F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--px-sunny);
+    color: var(--px-night);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--px-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+/* Stepped pixel animations ONLY (zero smooth transitions, zero glitch, zero scanlines) */
+@keyframes pixel-worker-idle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.pixel-worker-idle {
+  animation: pixel-worker-idle 0.9s steps(2, end) infinite;
+}
+
+@keyframes pixel-worker-walk {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pixel-worker-walk {
+  animation: pixel-worker-walk 0.24s steps(2, end) infinite;
+}
+
+@keyframes pixel-cloud-drift {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.pixel-cloud-drift {
+  animation: pixel-cloud-drift 6s steps(4, end) infinite;
+}
+
+@keyframes pixel-steam {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.6;
+  }
+}
+
+.pixel-steam {
+  animation: pixel-steam 1.2s steps(2, end) infinite;
+}
+
+@keyframes pixel-label-bounce {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.desk-card:hover .desk-nameplate,
+.desk-card:focus-visible .desk-nameplate {
+  animation: pixel-label-bounce 0.35s steps(2, end) infinite;
+}
+
+/* A: Home -> Monitor camera zoom-in (600ms, steps(8), GPU transform/opacity only) */
+@keyframes office-zoom-in {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(2.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.9);
+    opacity: 0.15;
+  }
+}
+
+.office-zoom-in {
+  animation-name: office-zoom-in;
+  animation-duration: var(--tx-duration, 600ms);
+  animation-timing-function: steps(8, end);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* B: Monitor -> Home reverse camera zoom-out (steps(6), GPU transform/opacity only) */
+@keyframes office-zoom-out {
+  0% {
+    transform: scale(2.5);
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.office-zoom-out {
+  animation-name: office-zoom-out;
+  animation-duration: var(--tx-duration, 300ms);
+  animation-timing-function: steps(6, end);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* A: Monitor window boot pop-in (steps(4), GPU transform/opacity only) */
+@keyframes monitor-window-boot {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.monitor-window-boot {
+  animation-name: monitor-window-boot;
+  animation-duration: var(--tx-duration, 240ms);
+  animation-timing-function: steps(4, end);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+/* C: Window frame shrink into its taskbar button (steps(5), transform/opacity only) */
+@keyframes window-shrink-to-taskbar {
+  0% {
+    transform: translate3d(0px, 0px, 0px) scale(1, 1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx-dx, 0px), var(--tx-dy, 240px), 0px) scale(0.16, 0.08);
+    opacity: 0.15;
+  }
+}
+
+.window-shrink-to-taskbar {
+  animation-name: window-shrink-to-taskbar;
+  animation-duration: var(--tx-duration, 180ms);
+  animation-timing-function: steps(5, end);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* C: Window frame expand from its taskbar button (steps(5), transform/opacity only) */
+@keyframes window-expand-from-taskbar {
+  0% {
+    transform: translate3d(var(--tx-dx, 0px), var(--tx-dy, 240px), 0px) scale(0.16, 0.08);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1, 1);
+    opacity: 1;
+  }
+}
+
+.window-expand-from-taskbar {
+  animation-name: window-expand-from-taskbar;
+  animation-duration: var(--tx-duration, 220ms);
+  animation-timing-function: steps(5, end);
+  animation-fill-mode: forwards;
+  will-change: transform, opacity;
+}
+
+/* PixelDissolve 16x9 cells (strictly opacity + steps(1)) */
+@keyframes pixel-dissolve-cell-in {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-dissolve-cell-out {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* C: 4-cell titlebar loading bar reveal via clip-path steps(4) */
+@keyframes titlebar-loader-4 {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.titlebar-loader-4 {
+  animation-name: titlebar-loader-4;
+  animation-duration: var(--tx-loader-duration, 200ms);
+  animation-timing-function: steps(4, end);
+  animation-fill-mode: forwards;
+  will-change: clip-path;
+}
+
+/* Reduced-motion 1-frame taskbar button flash */
+@keyframes taskbar-reduced-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.taskbar-reduced-flash {
+  animation: taskbar-reduced-flash 80ms steps(1, end) 1;
+}
+
+/* Flat dotted pixel OS wallpaper (no gradients, no blur, no scanlines) */
+.os-desktop-wallpaper {
+  background-color: var(--px-sunny);
+  background-image: radial-gradient(var(--px-paper) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Crisp readable academic surface: >=16px, flat paper background, Night Skies ink */
+.readable-surface {
+  background-color: var(--px-paper);
+  color: var(--px-night);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.readable-surface .katex {
+  color: var(--px-night);
+  font-size: 1.1em;
+}
+
+/* Practice error wavy underline using strictly the #E5174F error color */
+.practice-char-error {
+  color: var(--px-error);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--px-error);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}

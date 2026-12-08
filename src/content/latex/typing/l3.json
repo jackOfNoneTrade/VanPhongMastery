@@ -1,0 +1,98 @@
+[
+  {
+    "id": "t-l3-01",
+    "level": 3,
+    "title": "Công thức nghiệm bậc hai",
+    "target": "x = \\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}",
+    "answers": ["x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-02",
+    "level": 3,
+    "title": "Đồng nhất thức Euler",
+    "target": "e^{i\\pi} + 1 = 0",
+    "answers": ["e^{i\\pi}+1=0"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l3-03",
+    "level": 3,
+    "title": "Tổng bình phương",
+    "target": "\\sum_{k=1}^{n} k^{2} = \\frac{n(n+1)(2n+1)}{6}",
+    "answers": ["\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}{6}"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-04",
+    "level": 3,
+    "title": "Tích giai thừa",
+    "target": "n! = \\prod_{k=1}^{n} k",
+    "answers": ["n!=\\prod_{k=1}^n k"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-05",
+    "level": 3,
+    "title": "Tích phân xác định",
+    "target": "\\int_{0}^{1} x^{2} dx = \\frac{1}{3}",
+    "answers": ["\\int_0^1 x^2\\,dx=\\frac13"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-06",
+    "level": 3,
+    "title": "Giới hạn lượng giác cơ bản",
+    "target": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1",
+    "answers": ["\\lim_{x\\rightarrow 0}\\frac{\\sin x}{x}=1"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-07",
+    "level": 3,
+    "title": "Đạo hàm riêng và Gradient",
+    "target": "\\nabla f = \\left( \\frac{\\partial f}{\\partial x}, \\frac{\\partial f}{\\partial y} \\right)",
+    "answers": ["\\nabla f=\\left(\\frac{\\partial f}{\\partial x},\\frac{\\partial f}{\\partial y}\\right)"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l3-08",
+    "level": 3,
+    "title": "Định lý Bayes",
+    "target": "P(A \\mid B) = \\frac{P(B \\mid A) P(A)}{P(B)}",
+    "answers": ["P(A\\mid B)=\\frac{P(B\\mid A)P(A)}{P(B)}"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l3-09",
+    "level": 3,
+    "title": "Chuỗi Taylor",
+    "target": "f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^{n}",
+    "answers": ["f(x)=\\sum_{n=0}^\\infty\\frac{f^{(n)}(a)}{n!}(x-a)^n"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l3-10",
+    "level": 3,
+    "title": "Ma trận 2x2 và định thức",
+    "target": "\\det \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc",
+    "answers": ["\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l3-11",
+    "level": 3,
+    "title": "Hàm giá trị tuyệt đối từng khúc",
+    "target": "|x| = \\begin{cases} x & x \\geq 0 \\\\ -x & x < 0 \\end{cases}",
+    "answers": ["|x|=\\begin{cases}x&x\\ge 0\\\\-x&x<0\\end{cases}"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l3-12",
+    "level": 3,
+    "title": "Hệ phương trình hai ẩn",
+    "target": "\\begin{cases} 2x + y = 5 \\\\ x - y = 1 \\end{cases}",
+    "answers": ["\\begin{cases}2x+y=5\\\\x-y=1\\end{cases}"],
+    "difficulty": 4
+  }
+]

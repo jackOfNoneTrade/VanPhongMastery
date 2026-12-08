@@ -1,0 +1,102 @@
+[
+  {
+    "id": "p-long-01",
+    "level": 1,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Khung tài liệu article tối giản (Preamble + Body)",
+    "target": "\\documentclass[12pt,a4paper]{article}\n\\usepackage{amsmath}\n\\title{Báo cáo thực hành}\n\\author{Nguyễn An}\n\\begin{document}\n\\maketitle\n\\section{Mở đầu}\nNội dung mở đầu với công thức $E = mc^2$.\n\\end{document}",
+    "answers": [],
+    "difficulty": 3
+  },
+  {
+    "id": "p-long-02",
+    "level": 3,
+    "kind": "math",
+    "multiline": true,
+    "title": "Biến đổi nhiều bước bằng aligned",
+    "target": "\\begin{aligned}\n  (a + b)^2 &= a^2 + 2ab + b^2 \\\\\n            &\\ge 4ab\n\\end{aligned}",
+    "answers": [],
+    "difficulty": 3
+  },
+  {
+    "id": "p-long-03",
+    "level": 3,
+    "kind": "math",
+    "multiline": true,
+    "title": "Nhân hai ma trận 2x2",
+    "target": "\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}\n\\begin{pmatrix}\n  x \\\\\n  y\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n  ax + by \\\\\n  cx + dy\n\\end{pmatrix}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-04",
+    "level": 3,
+    "kind": "math",
+    "multiline": true,
+    "title": "Hàm từng khoảng 3 nhánh với cases",
+    "target": "\\operatorname{sgn}(x) = \\begin{cases}\n  1 & \\text{nếu } x > 0 \\\\\n  0 & \\text{nếu } x = 0 \\\\\n  -1 & \\text{nếu } x < 0\n\\end{cases}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-05",
+    "level": 4,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Định lý và chứng minh với amsthm",
+    "target": "\\begin{theorem}[Pythagore]\\label{thm:pyth}\n  Trong tam giác vuông: $a^2 + b^2 = c^2$.\n\\end{theorem}\n\\begin{proof}\n  So sánh diện tích hình vuông cạnh $a+b$.\n\\end{proof}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-06",
+    "level": 5,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Bảng số liệu chuẩn booktabs",
+    "target": "\\begin{table}[htbp]\n  \\centering\n  \\caption{Kết quả thử nghiệm}\n  \\label{tab:exp}\n  \\begin{tabular}{lcc}\n    \\toprule\n    Mô hình & F1 & Thời gian \\\\\n    \\midrule\n    Cơ sở & 0.91 & 12ms \\\\\n    Mới & 0.96 & 14ms \\\\\n    \\bottomrule\n  \\end{tabular}\n\\end{table}",
+    "answers": [],
+    "difficulty": 5
+  },
+  {
+    "id": "p-long-07",
+    "level": 5,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Chèn hình graphicx có chú thích và nhãn",
+    "target": "\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.8\\linewidth]{chart.png}\n  \\caption{Đồ thị hội tụ hàm mất mát.}\n  \\label{fig:loss}\n\\end{figure}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-08",
+    "level": 6,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Preamble tiếng Việt pdfLaTeX (T5) + hyperref",
+    "target": "\\documentclass[12pt,a4paper]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T5]{fontenc}\n\\usepackage[vietnamese]{babel}\n\\usepackage[a4paper,margin=2.5cm]{geometry}\n\\usepackage[colorlinks=true]{hyperref}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-09",
+    "level": 6,
+    "kind": "passage",
+    "multiline": true,
+    "title": "Mục trích dẫn BibTeX và lệnh \\bibliography",
+    "target": "@book{knuth1984,\n  author = {Donald E. Knuth},\n  title = {The TeXbook},\n  publisher = {Addison-Wesley},\n  year = {1984}\n}",
+    "answers": [],
+    "difficulty": 4
+  },
+  {
+    "id": "p-long-10",
+    "level": 4,
+    "kind": "math",
+    "multiline": true,
+    "title": "Hệ phương trình tuyến tính 3 ẩn",
+    "target": "\\begin{cases}\n  x + y + z = 6 \\\\\n  2x - y + z = 3 \\\\\n  x + 2y - z = 2\n\\end{cases}",
+    "answers": [],
+    "difficulty": 4
+  }
+]

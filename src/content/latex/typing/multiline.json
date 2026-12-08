@@ -1,0 +1,68 @@
+[
+  {
+    "id": "t-multi-01",
+    "level": 3,
+    "title": "Biến đổi bình phương bằng aligned",
+    "multiline": true,
+    "target": "\\begin{aligned}\n(a + b)^{2} &= (a + b)(a + b) \\\\\n&= a^{2} + ab + ba + b^{2} \\\\\n&= a^{2} + 2ab + b^{2}\n\\end{aligned}",
+    "answers": [
+      "\\begin{aligned}(a+b)^2&=(a+b)(a+b)\\\\&=a^2+ab+ba+b^2\\\\&=a^2+2ab+b^2\\end{aligned}"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "t-multi-02",
+    "level": 3,
+    "title": "Hệ ba phương trình tuyến tính",
+    "multiline": true,
+    "target": "\\begin{cases}\nx + y + z = 6 \\\\\n2x - y + z = 3 \\\\\nx + 2y - z = 2\n\\end{cases}",
+    "answers": [
+      "\\begin{cases}x+y+z=6\\\\2x-y+z=3\\\\x+2y-z=2\\end{cases}"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "t-multi-03",
+    "level": 4,
+    "title": "Phép nhân ma trận 2x2",
+    "multiline": true,
+    "target": "\\begin{pmatrix}\na & b \\\\\nc & d\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}\n=\n\\begin{pmatrix}\nax + by \\\\\ncx + dy\n\\end{pmatrix}",
+    "answers": [
+      "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}ax+by\\\\cx+dy\\end{pmatrix}"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "t-multi-04",
+    "level": 4,
+    "title": "Tính tích phân theo nhiều bước (aligned)",
+    "multiline": true,
+    "target": "\\begin{aligned}\nI &= \\int_{0}^{1} (3x^{2} + 2x) dx \\\\\n&= \\left[ x^{3} + x^{2} \\right]_{0}^{1} \\\\\n&= 1 + 1 = 2\n\\end{aligned}",
+    "answers": [
+      "\\begin{aligned}I&=\\int_0^1(3x^2+2x)\\,dx\\\\&=\\left[x^3+x^2\\right]_0^1\\\\&=1+1=2\\end{aligned}"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "t-multi-05",
+    "level": 4,
+    "title": "Định thức ma trận 3x3 theo hàng đầu",
+    "multiline": true,
+    "target": "\\begin{aligned}\n\\det(A) &= \\begin{vmatrix}\na_{11} & a_{12} & a_{13} \\\\\na_{21} & a_{22} & a_{23} \\\\\na_{31} & a_{32} & a_{33}\n\\end{vmatrix} \\\\\n&= a_{11} C_{11} + a_{12} C_{12} + a_{13} C_{13}\n\\end{aligned}",
+    "answers": [
+      "\\begin{aligned}\\det(A)&=\\begin{vmatrix}a_{11}&a_{12}&a_{13}\\\\a_{21}&a_{22}&a_{23}\\\\a_{31}&a_{32}&a_{33}\\end{vmatrix}\\\\&=a_{11}C_{11}+a_{12}C_{12}+a_{13}C_{13}\\end{aligned}"
+    ],
+    "difficulty": 5
+  },
+  {
+    "id": "t-multi-06",
+    "level": 4,
+    "title": "Chứng minh nghiệm bậc hai bằng aligned",
+    "multiline": true,
+    "target": "\\begin{aligned}\nax^{2} + bx + c &= 0 \\\\\n\\left( x + \\frac{b}{2a} \\right)^{2} &= \\frac{b^{2} - 4ac}{4a^{2}} \\\\\nx &= \\frac{-b \\pm \\sqrt{b^{2} - 4ac}}{2a}\n\\end{aligned}",
+    "answers": [
+      "\\begin{aligned}ax^2+bx+c&=0\\\\\\left(x+\\frac{b}{2a}\\right)^2&=\\frac{b^2-4ac}{4a^2}\\\\x&=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\end{aligned}"
+    ],
+    "difficulty": 5
+  }
+]

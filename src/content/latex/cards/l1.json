@@ -1,0 +1,290 @@
+[
+  {
+    "id": "c-l1-01",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____[12pt,a4paper]{article}",
+    "back": "documentclass",
+    "tags": ["cấu-trúc", "khai báo lớp tài liệu"]
+  },
+  {
+    "id": "c-l1-02",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{amsmath}",
+    "back": "usepackage",
+    "tags": ["preamble", "nạp gói lệnh toán học"]
+  },
+  {
+    "id": "c-l1-03",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{____}\nXin chào LaTeX!\n\\end{document}",
+    "back": "document",
+    "tags": ["cấu-trúc", "môi trường thân tài liệu"]
+  },
+  {
+    "id": "c-l1-04",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Báo cáo tổng kết}",
+    "back": "title",
+    "tags": ["tiêu-đề", "khai báo nhan đề bài viết"]
+  },
+  {
+    "id": "c-l1-05",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Nguyễn Minh Anh}",
+    "back": "author",
+    "tags": ["tiêu-đề", "khai báo tác giả"]
+  },
+  {
+    "id": "c-l1-06",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\date{\\____}",
+    "back": "today",
+    "tags": ["tiêu-đề", "tự động chèn ngày hiện tại"]
+  },
+  {
+    "id": "c-l1-07",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{document}\n\\____",
+    "back": "maketitle",
+    "tags": ["tiêu-đề", "lệnh hiển thị khối tiêu đề"]
+  },
+  {
+    "id": "c-l1-08",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{____}\nTóm tắt nội dung bài báo.\n\\end{abstract}",
+    "back": "abstract",
+    "tags": ["tiêu-đề", "môi trường đoạn tóm tắt"]
+  },
+  {
+    "id": "c-l1-09",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Giới thiệu}",
+    "back": "section",
+    "tags": ["phân-mục", "tạo mục cấp 1 có đánh số"]
+  },
+  {
+    "id": "c-l1-10",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Lời cảm ơn}",
+    "back": "section*",
+    "tags": ["phân-mục", "tạo mục cấp 1 không đánh số"]
+  },
+  {
+    "id": "c-l1-11",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Phương pháp thực nghiệm}",
+    "back": "subsection",
+    "tags": ["phân-mục", "tạo mục con cấp 2"]
+  },
+  {
+    "id": "c-l1-12",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Chi tiết cấu hình}",
+    "back": "subsubsection",
+    "tags": ["phân-mục", "tạo mục con cấp 3"]
+  },
+  {
+    "id": "c-l1-13",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{____}\n  \\item Ý thứ nhất\n\\end{itemize}",
+    "back": "itemize",
+    "tags": ["danh-sách", "danh sách gạch đầu dòng"]
+  },
+  {
+    "id": "c-l1-14",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{____}\n  \\item Bước 1\n\\end{enumerate}",
+    "back": "enumerate",
+    "tags": ["danh-sách", "danh sách đánh số thứ tự"]
+  },
+  {
+    "id": "c-l1-15",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\begin{itemize}\n  \\____ Mục đầu tiên\n\\end{itemize}",
+    "back": "item",
+    "tags": ["danh-sách", "khai báo một phần tử trong danh sách"]
+  },
+  {
+    "id": "c-l1-16",
+    "level": 1,
+    "kind": "cloze",
+    "front": "____ Dòng ghi chú không biên dịch ra PDF",
+    "back": "%",
+    "tags": ["chú-thích", "ký tự bắt đầu chú thích dòng"]
+  },
+  {
+    "id": "c-l1-17",
+    "level": 1,
+    "kind": "cloze",
+    "front": "Tăng trưởng đạt 15____ so với quý trước.",
+    "back": "\\%",
+    "tags": ["chú-thích", "in ký tự phần trăm thật"]
+  },
+  {
+    "id": "c-l1-18",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Chữ in đậm}",
+    "back": "textbf",
+    "tags": ["định-dạng", "in đậm văn bản"]
+  },
+  {
+    "id": "c-l1-19",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____{Chữ in nghiêng}",
+    "back": "textit",
+    "tags": ["định-dạng", "in nghiêng văn bản"]
+  },
+  {
+    "id": "c-l1-20",
+    "level": 1,
+    "kind": "cloze",
+    "front": "\\____",
+    "back": "tableofcontents",
+    "tags": ["cấu-trúc", "lệnh tự động tạo mục lục"]
+  },
+  {
+    "id": "c-l1-21",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "x^{2}",
+    "back": "x^{2}",
+    "tags": ["cơ-bản", "lũy thừa bậc hai"]
+  },
+  {
+    "id": "c-l1-22",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "a_{n}",
+    "back": "a_{n}",
+    "tags": ["cơ-bản", "chỉ số dưới"]
+  },
+  {
+    "id": "c-l1-23",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "\\frac{a}{b}",
+    "back": "\\frac{a}{b}",
+    "tags": ["cơ-bản", "phân số"]
+  },
+  {
+    "id": "c-l1-24",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "\\sqrt{x}",
+    "back": "\\sqrt{x}",
+    "tags": ["cơ-bản", "căn bậc hai"]
+  },
+  {
+    "id": "c-l1-25",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "\\sqrt[n]{x}",
+    "back": "\\sqrt[n]{x}",
+    "tags": ["cơ-bản", "căn bậc n"]
+  },
+  {
+    "id": "c-l1-26",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "E = mc^{2}",
+    "back": "E = mc^{2}",
+    "tags": ["cơ-bản", "công thức Einstein"]
+  },
+  {
+    "id": "c-l1-27",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "a_{n+1}",
+    "back": "a_{n+1}",
+    "tags": ["cơ-bản", "chỉ số dưới nhiều ký tự"]
+  },
+  {
+    "id": "c-l1-28",
+    "level": 1,
+    "kind": "symbol2cmd",
+    "front": "2^{10}",
+    "back": "2^{10}",
+    "tags": ["cơ-bản", "số mũ hai chữ số"]
+  },
+  {
+    "id": "c-l1-29",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "x^{3}",
+    "back": "x^{3}",
+    "tags": ["cơ-bản", "lũy thừa"]
+  },
+  {
+    "id": "c-l1-30",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "x_{i}",
+    "back": "x_{i}",
+    "tags": ["cơ-bản", "chỉ số dưới"]
+  },
+  {
+    "id": "c-l1-31",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "\\frac{1}{2}",
+    "back": "\\frac{1}{2}",
+    "tags": ["cơ-bản", "phân số"]
+  },
+  {
+    "id": "c-l1-32",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "\\sqrt[3]{8}",
+    "back": "\\sqrt[3]{8}",
+    "tags": ["cơ-bản", "căn bậc ba"]
+  },
+  {
+    "id": "c-l1-33",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "\\left(\\frac{a}{b}\\right)",
+    "back": "\\left(\\frac{a}{b}\\right)",
+    "tags": ["cơ-bản", "ngoặc co giãn"]
+  },
+  {
+    "id": "c-l1-34",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "x_{i}^{2}",
+    "back": "x_{i}^{2}",
+    "tags": ["cơ-bản", "kết hợp chỉ số trên và dưới"]
+  },
+  {
+    "id": "c-l1-35",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "a^{m+n}",
+    "back": "a^{m+n}",
+    "tags": ["cơ-bản", "lũy thừa tổng"]
+  },
+  {
+    "id": "c-l1-36",
+    "level": 1,
+    "kind": "cmd2symbol",
+    "front": "\\frac{a+b}{2}",
+    "back": "\\frac{a+b}{2}",
+    "tags": ["cơ-bản", "trung bình cộng"]
+  }
+]

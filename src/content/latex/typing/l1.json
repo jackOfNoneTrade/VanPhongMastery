@@ -1,0 +1,98 @@
+[
+  {
+    "id": "t-l1-01",
+    "level": 1,
+    "title": "Lũy thừa bậc hai",
+    "target": "x^{2}",
+    "answers": ["x^2"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-02",
+    "level": 1,
+    "title": "Chỉ số dưới",
+    "target": "a_{n}",
+    "answers": ["a_n"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-03",
+    "level": 1,
+    "title": "Công thức Einstein",
+    "target": "E = mc^{2}",
+    "answers": ["E=mc^2"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-04",
+    "level": 1,
+    "title": "Định lý Pythagore",
+    "target": "a^{2} + b^{2} = c^{2}",
+    "answers": ["a^2+b^2=c^2"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-05",
+    "level": 1,
+    "title": "Phân số cơ bản",
+    "target": "\\frac{a}{b}",
+    "answers": ["\\frac a b"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-06",
+    "level": 1,
+    "title": "Căn bậc hai",
+    "target": "\\sqrt{x}",
+    "answers": ["\\sqrt x"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l1-07",
+    "level": 1,
+    "title": "Căn bậc n",
+    "target": "\\sqrt[n]{x}",
+    "answers": ["\\sqrt[n] x"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l1-08",
+    "level": 1,
+    "title": "Hằng đẳng thức bình phương",
+    "target": "(a + b)^{2} = a^{2} + 2ab + b^{2}",
+    "answers": ["(a+b)^2=a^2+2ab+b^2"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l1-09",
+    "level": 1,
+    "title": "Chỉ số nhiều ký tự",
+    "target": "a_{n+1} = a_{n} + d",
+    "answers": ["a_{n+1}=a_n+d"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l1-10",
+    "level": 1,
+    "title": "Ngoặc co giãn với phân số",
+    "target": "\\left( \\frac{a}{b} \\right)^{2}",
+    "answers": ["\\left(\\frac{a}{b}\\right)^2"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l1-11",
+    "level": 1,
+    "title": "Cộng hai phân số",
+    "target": "\\frac{1}{a} + \\frac{1}{b} = \\frac{a + b}{ab}",
+    "answers": ["\\frac1a+\\frac1b=\\frac{a+b}{ab}"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l1-12",
+    "level": 1,
+    "title": "Khoảng cách Euclid",
+    "target": "d = \\sqrt{(x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}}",
+    "answers": ["d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}"],
+    "difficulty": 2
+  }
+]

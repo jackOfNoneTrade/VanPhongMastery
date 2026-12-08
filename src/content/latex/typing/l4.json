@@ -1,0 +1,66 @@
+[
+  {
+    "id": "t-l4-01",
+    "level": 4,
+    "title": "Định nghĩa giới hạn Epsilon-Delta",
+    "target": "\\forall \\varepsilon > 0, \\exists \\delta > 0 : 0 < |x - a| < \\delta \\Rightarrow |f(x) - L| < \\varepsilon",
+    "answers": ["\\forall\\varepsilon>0,\\exists\\delta>0:0<|x-a|<\\delta\\Rightarrow|f(x)-L|<\\varepsilon"],
+    "difficulty": 5
+  },
+  {
+    "id": "t-l4-02",
+    "level": 4,
+    "title": "Tích phân Gauss",
+    "target": "\\int_{-\\infty}^{\\infty} e^{-x^{2}} dx = \\sqrt{\\pi}",
+    "answers": ["\\int_{-\\infty}^\\infty e^{-x^2}\\,dx=\\sqrt\\pi"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l4-03",
+    "level": 4,
+    "title": "Bất đẳng thức Cauchy-Schwarz",
+    "target": "\\left( \\sum_{i=1}^{n} a_{i} b_{i} \\right)^{2} \\leq \\left( \\sum_{i=1}^{n} a_{i}^{2} \\right) \\left( \\sum_{i=1}^{n} b_{i}^{2} \\right)",
+    "answers": ["\\left(\\sum_{i=1}^n a_i b_i\\right)^2\\le\\left(\\sum_{i=1}^n a_i^2\\right)\\left(\\sum_{i=1}^n b_i^2\\right)"],
+    "difficulty": 5
+  },
+  {
+    "id": "t-l4-04",
+    "level": 4,
+    "title": "Biến đổi Fourier",
+    "target": "\\hat{f}(\\xi) = \\int_{-\\infty}^{\\infty} f(x) e^{-2\\pi i x \\xi} dx",
+    "answers": ["\\hat{f}(\\xi)=\\int_{-\\infty}^\\infty f(x)e^{-2\\pi ix\\xi}\\,dx"],
+    "difficulty": 5
+  },
+  {
+    "id": "t-l4-05",
+    "level": 4,
+    "title": "Tích phân từng phần",
+    "target": "\\int u dv = uv - \\int v du",
+    "answers": ["\\int u\\,dv=uv-\\int v\\,du"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l4-06",
+    "level": 4,
+    "title": "Phân phối chuẩn",
+    "target": "f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x - \\mu)^{2}}{2\\sigma^{2}}}",
+    "answers": ["f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"],
+    "difficulty": 5
+  },
+  {
+    "id": "t-l4-07",
+    "level": 4,
+    "title": "Ma trận đơn vị 3x3",
+    "target": "I_{3} = \\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}",
+    "answers": ["I_3=\\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}"],
+    "difficulty": 4
+  },
+  {
+    "id": "t-l4-08",
+    "level": 4,
+    "title": "Softmax trong học máy",
+    "target": "\\sigma(z)_{i} = \\frac{e^{z_{i}}}{\\sum_{j=1}^{K} e^{z_{j}}}",
+    "answers": ["\\sigma(z)_i=\\frac{e^{z_i}}{\\sum_{j=1}^K e^{z_j}}"],
+    "difficulty": 4
+  }
+]

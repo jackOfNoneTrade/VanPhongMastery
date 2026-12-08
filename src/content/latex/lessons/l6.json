@@ -1,0 +1,65 @@
+{
+  "level": 6,
+  "lessons": [
+    {
+      "id": "l6-bibtex-appendix",
+      "level": 6,
+      "title": "Trích dẫn BibTeX, \\cite và phụ lục \\appendix",
+      "summary": "Quản lý tài liệu tham khảo tách biệt trong file .bib và tổ chức phụ lục khoa học.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Thay vì gõ tay danh mục tài liệu tham khảo, hãy lưu nguồn vào file `refs.bib` theo định dạng BibTeX (`@article`, `@book`, `@inproceedings`). Trong bài viết gọi `\\cite{khóa}`, đặt `\\bibliographystyle{plain}` và `\\bibliography{refs}` ở cuối.\n\nKhi biên dịch có BibTeX, trình biên dịch chạy chuỗi **pdflatex → bibtex → pdflatex → pdflatex** để điền đủ số trích dẫn. Sau phần nội dung chính, gọi lệnh `\\appendix` để các `\\section` tiếp theo tự đổi đánh số sang chữ cái A, B, C."
+        },
+        {
+          "type": "code",
+          "caption": "File refs.bib và cách trích dẫn + tạo phụ lục trong main.tex",
+          "latex": "% --- refs.bib ---\n@book{knuth1984texbook,\n  author    = {Donald E. Knuth},\n  title     = {The {\\TeX}book},\n  publisher = {Addison-Wesley},\n  year      = {1984}\n}\n\n% --- main.tex ---\nHệ thống sắp chữ {\\TeX} được giới thiệu trong~\\cite{knuth1984texbook}.\n\n\\bibliographystyle{plain}\n\\bibliography{refs}\n\n\\appendix\n\\section{Chứng minh bổ sung}\nChi tiết tính toán độ phù hợp $R^2$ được đặt tại đây."
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "R^2 = 1 - \\frac{SS_{\\text{res}}}{SS_{\\text{tot}}}",
+          "caption": "Hệ số xác định R^2 thường được trích dẫn trong phần đánh giá thực nghiệm."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức hệ số xác định R^2 = 1 - SS_{res} / SS_{tot} dùng \\text cho chỉ số.",
+          "starter": "R^2 = 1 - \\frac{SS_{\\text{res}}}{}",
+          "goalLatex": "R^2 = 1 - \\frac{SS_{\\text{res}}}{SS_{\\text{tot}}}",
+          "hint": "Điền SS_{\\text{tot}} vào mẫu số của \\frac."
+        }
+      ]
+    },
+    {
+      "id": "l6-vietnamese-latex",
+      "level": 6,
+      "title": "Soạn thảo tiếng Việt chuẩn (T5/vntex và XeLaTeX)",
+      "summary": "Hai cách cấu hình tiếng Việt không vỡ dấu khi biên dịch pdfLaTeX hoặc XeLaTeX.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Khi viết bài báo tiếng Việt bằng LaTeX, có 2 hướng ổn định nhất:\n\n1. **pdfLaTeX + bảng mã T5 (`vntex`/`babel`)**: Tương thích hầu hết hệ thống nộp bài cũ. Nạp `\\usepackage[utf8]{inputenc}`, `\\usepackage[T5]{fontenc}`, `\\usepackage[vietnamese]{babel}`.\n2. **XeLaTeX + `fontspec` (khuyên dùng cho tài liệu hiện đại)**: Hỗ trợ trực tiếp Unicode UTF-8 và mọi font tiếng Việt đẹp như *Noto Serif*, *Times New Roman*, *IBM Plex Sans* mà không cần bảng mã T5."
+        },
+        {
+          "type": "code",
+          "caption": "So sánh cấu hình tiếng Việt giữa pdfLaTeX và XeLaTeX",
+          "latex": "% Cách 1: pdfLaTeX (bảng mã T5)\n\\documentclass[12pt,a4paper]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T5]{fontenc}\n\\usepackage[vietnamese]{babel}\n\n% Cách 2: XeLaTeX (Unicode trực tiếp)\n% \\documentclass[12pt,a4paper]{article}\n% \\usepackage{fontspec}\n% \\setmainfont{Noto Serif}\n% \\usepackage{polyglossia}\n% \\setdefaultlanguage{vietnamese}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}",
+          "caption": "Định lý Bayes — ký hiệu xác suất có điều kiện dùng \\mid."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức Định lý Bayes với ký hiệu \\mid.",
+          "starter": "P(A \\mid B) = \\frac{}{P(B)}",
+          "goalLatex": "P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}",
+          "hint": "Điền P(B \\mid A)P(A) vào tử số."
+        }
+      ]
+    }
+  ]
+}

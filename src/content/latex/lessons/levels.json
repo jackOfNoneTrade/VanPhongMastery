@@ -1,0 +1,44 @@
+[
+  {
+    "level": 1,
+    "code": "L1",
+    "title": "Cấu trúc tài liệu",
+    "summary": "Khởi tạo tệp LaTeX chuẩn với documentclass, preamble, tiêu đề, phân mục, danh sách và chú thích.",
+    "topics": ["documentclass", "preamble", "title/author/date/abstract", "section", "list", "comment"]
+  },
+  {
+    "level": 2,
+    "code": "L2",
+    "title": "Ký tự toán",
+    "summary": "Phân biệt chế độ toán inline/display và thành thạo chữ Hy Lạp, chỉ số, toán tử, quan hệ, mũi tên, tập hợp và logic.",
+    "topics": ["inline vs display", "chữ Hy Lạp", "chỉ số trên/dưới", "toán tử", "quan hệ", "mũi tên", "tập hợp", "logic"]
+  },
+  {
+    "level": 3,
+    "code": "L3",
+    "title": "Biểu thức",
+    "summary": "Phân số, căn thức, tổng/tích phân/giới hạn, ma trận, hàm từng khúc, ngoặc co giãn và môi trường căn lề.",
+    "topics": ["\\frac \\sqrt", "sum/int/lim", "matrix", "cases", "\\left\\right", "align/equation", "\\text", "\\mathbb/\\mathcal"]
+  },
+  {
+    "level": 4,
+    "code": "L4",
+    "title": "Định lý & tham chiếu",
+    "summary": "Tổ chức định lý, bổ đề, chứng minh bằng amsthm và liên kết tự động với \\label / \\ref.",
+    "topics": ["amsthm", "theorem/lemma/proof", "\\label/\\ref"]
+  },
+  {
+    "level": 5,
+    "code": "L5",
+    "title": "Format đẹp",
+    "summary": "Tinh chỉnh bố cục trang, khoảng cách, phông chữ, danh sách, bảng booktabs, hình ảnh, siêu liên kết và màu sắc.",
+    "topics": ["geometry", "spacing", "font", "enumitem", "booktabs", "graphicx+caption", "hyperref", "màu"]
+  },
+  {
+    "level": 6,
+    "code": "L6",
+    "title": "Bài báo hoàn chỉnh",
+    "summary": "Quản lý tài liệu tham khảo BibTeX, trích dẫn, phụ lục và gõ tiếng Việt chuẩn bằng T5/vntex hoặc XeLaTeX.",
+    "topics": ["BibTeX", "cite", "appendix", "tiếng Việt (T5/vntex hoặc XeLaTeX)"]
+  }
+]

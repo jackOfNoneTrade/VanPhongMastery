@@ -1,0 +1,153 @@
+{
+  "level": 3,
+  "lessons": [
+    {
+      "id": "l3-frac-sqrt",
+      "level": 3,
+      "title": "Phân số và căn thức",
+      "summary": "Dùng \\frac, phân số lồng nhau và căn bậc hai/bậc n với \\sqrt.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Trong LaTeX, phân số viết bằng `\\frac{tử}{mẫu}`. Khi viết trong công thức cùng dòng, LaTeX tự thu nhỏ cỡ chữ; muốn giữ cỡ lớn như display dùng `\\dfrac{a}{b}` (từ gói `amsmath`).\n\nCăn bậc hai dùng `\\sqrt{x}` và căn bậc `n` dùng tham số tùy chọn ngoặc vuông `\\sqrt[n]{x}`."
+        },
+        {
+          "type": "code",
+          "caption": "Phân số và căn thức lồng nhau",
+          "latex": "\\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\\sqrt[3]{\\frac{x + 1}{y - 1}}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+          "caption": "Công thức nghiệm phương trình bậc hai kết hợp \\frac và \\sqrt."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức nghiệm dương của phương trình bậc hai: (-b + sqrt(b^2 - 4ac)) / (2a).",
+          "starter": "\\frac{-b + }{2a}",
+          "goalLatex": "\\frac{-b + \\sqrt{b^2 - 4ac}}{2a}",
+          "hint": "Điền \\sqrt{b^2 - 4ac} vào sau dấu cộng ở tử số."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết căn bậc 3 của phân số (x+1)/(y-1).",
+          "starter": "\\sqrt[3]{}",
+          "goalLatex": "\\sqrt[3]{\\frac{x+1}{y-1}}",
+          "hint": "Đặt \\frac{x+1}{y-1} bên trong cặp ngoặc nhọn của \\sqrt[3]{...}."
+        }
+      ]
+    },
+    {
+      "id": "l3-sum-int-lim",
+      "level": 3,
+      "title": "Tổng, tích phân và giới hạn",
+      "summary": "Viết \\sum, \\prod, \\int và \\lim với cận dưới/trên đúng chuẩn học thuật.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Các toán tử lớn như `\\sum`, `\\prod`, `\\int`, `\\lim` nhận cận dưới bằng `_` và cận trên bằng `^`. Trong chế độ display, cận tự đặt phía trên/dưới ký hiệu tổng và giới hạn.\n\nKhi viết tích phân, nên chèn khoảng trắng mỏng `\\,` trước `dx` để biến vi phân tách rõ khỏi biểu thức."
+        },
+        {
+          "type": "code",
+          "caption": "Tổng hữu hạn, tích phân xác định và giới hạn",
+          "latex": "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2}\n\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)\n\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\lim_{n \\to \\infty} \\sum_{k=1}^{n} \\frac{1}{n} f\\left(\\frac{k}{n}\\right) = \\int_{0}^{1} f(x)\\,dx",
+          "caption": "Tổng Riemann hội tụ về tích phân xác định."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết tổng bình phương từ k=1 đến n bằng n(n+1)(2n+1)/6.",
+          "starter": "\\sum_{k=1}^{n} k^2 = ",
+          "goalLatex": "\\sum_{k=1}^{n} k^2 = \\frac{n(n+1)(2n+1)}{6}",
+          "hint": "Dùng \\frac{n(n+1)(2n+1)}{6} cho vế phải."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết giới hạn khi x tiến tới 0 của (sin x)/x bằng 1.",
+          "starter": "\\lim_{x \\to 0} ",
+          "goalLatex": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1",
+          "hint": "Dùng \\frac{\\sin x}{x} = 1 sau lệnh \\lim_{x \\to 0}."
+        }
+      ]
+    },
+    {
+      "id": "l3-matrix-cases-delim",
+      "level": 3,
+      "title": "Ma trận, hàm từng khoảng và ngoặc tự co giãn",
+      "summary": "Dùng pmatrix, bmatrix, cases và cặp \\left ... \\right cho biểu thức cao.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Gói `amsmath` cung cấp các môi trường ma trận theo kiểu ngoặc: `pmatrix` `( )`, `bmatrix` `[ ]`, `vmatrix` `| |`. Trong ma trận, `&` ngăn cột và `\\\\` xuống dòng.\n\nMôi trường `cases` dùng cho hàm định nghĩa từng khoảng. Để dấu ngoặc tự cao theo phân số hoặc ma trận bên trong, luôn dùng cặp `\\left(` và `\\right)` (nếu chỉ có 1 bên ngoặc, đóng bên còn lại bằng `\\right.`)."
+        },
+        {
+          "type": "code",
+          "caption": "Ma trận 2x2 và hàm giá trị tuyệt đối",
+          "latex": "A = \\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}, \\quad\n|x| = \\begin{cases}\n  x & x \\ge 0 \\\\\n  -x & x < 0\n\\end{cases}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\quad \\left(\\frac{1 + x}{1 - x}\\right)^2",
+          "caption": "Ma trận pmatrix và ngoặc tự giãn \\left( ... \\right)."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Tạo ma trận 2x2 dùng pmatrix với hàng 1 là a, b và hàng 2 là c, d.",
+          "starter": "A = \\begin{pmatrix} a & b \\\\  \\end{pmatrix}",
+          "goalLatex": "A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+          "hint": "Thêm c & d ở hàng thứ hai trước \\end{pmatrix}."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết bình phương của phân số (a+b)/c có ngoặc tự co giãn.",
+          "starter": "\\left( \\right)^2",
+          "goalLatex": "\\left(\\frac{a+b}{c}\\right)^2",
+          "hint": "Đặt \\frac{a+b}{c} giữa \\left( và \\right)."
+        }
+      ]
+    },
+    {
+      "id": "l3-align-text-bb",
+      "level": 3,
+      "title": "Canh phương trình, chữ trong toán và ký hiệu tập số",
+      "summary": "Canh dấu bằng với align/aligned, chèn chữ \\text và dùng \\mathbb, \\mathcal.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Khi trình bày nhiều bước biến đổi, dùng `align` (có đánh số) hoặc `align*` (không đánh số) và đặt `&` ngay trước dấu `=` để canh thẳng cột. Bên trong công thức độc lập hoặc KaTeX, có thể dùng môi trường `aligned`.\n\nKhông gõ chữ tiếng Việt/tiếng Anh trần trong math mode vì LaTeX sẽ coi mỗi chữ cái là biến nghiêng; hãy bọc trong `\\text{...}`. Tập số dùng `\\mathbb{R}, \\mathbb{N}, \\mathbb{Z}` (gói `amssymb`), còn toán tử/họ tập hợp thường dùng `\\mathcal{L}, \\mathcal{F}`."
+        },
+        {
+          "type": "code",
+          "caption": "Canh nhiều dòng bằng align* và dùng \\text, \\mathbb",
+          "latex": "\\begin{align*}\n  (a + b)^2 &= a^2 + 2ab + b^2 \\\\\n            &\\ge 4ab \\quad \\text{với mọi } a, b \\in \\mathbb{R}\n\\end{align*}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\begin{aligned} (a+b)^2 &= a^2 + 2ab + b^2 \\\\ &\\ge 4ab \\quad \\forall a,b \\in \\mathbb{R} \\end{aligned}",
+          "caption": "Hai dòng biến đổi canh thẳng tại dấu bằng/bất đẳng thức."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết mệnh đề: với mọi x thuộc tập số thực R, x bình phương lớn hơn hoặc bằng 0.",
+          "starter": "\\forall x \\in ,\\; x^2 \\ge 0",
+          "goalLatex": "\\forall x \\in \\mathbb{R},\\; x^2 \\ge 0",
+          "hint": "Dùng \\mathbb{R} ngay sau \\in."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết đẳng thức f(x) = 0 nếu x = 0 bằng \\text{ nếu }.",
+          "starter": "f(x) = 0 \\text{ } x = 0",
+          "goalLatex": "f(x) = 0 \\text{ nếu } x = 0",
+          "hint": "Điền từ 'nếu' kèm khoảng trắng hai bên bên trong \\text{ nếu }."
+        }
+      ]
+    }
+  ]
+}

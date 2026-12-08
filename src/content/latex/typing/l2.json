@@ -1,0 +1,98 @@
+[
+  {
+    "id": "t-l2-01",
+    "level": 2,
+    "title": "Tổng góc Hy Lạp",
+    "target": "\\alpha + \\beta = \\gamma",
+    "answers": ["\\alpha+\\beta=\\gamma"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l2-02",
+    "level": 2,
+    "title": "Chu vi hình tròn",
+    "target": "C = 2\\pi r",
+    "answers": ["C=2\\pi r"],
+    "difficulty": 1
+  },
+  {
+    "id": "t-l2-03",
+    "level": 2,
+    "title": "Biệt thức Delta",
+    "target": "\\Delta = b^{2} - 4ac",
+    "answers": ["\\Delta=b^2-4ac"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l2-04",
+    "level": 2,
+    "title": "Đồng nhất thức lượng giác",
+    "target": "\\sin^{2}\\theta + \\cos^{2}\\theta = 1",
+    "answers": ["\\sin^2\\theta+\\cos^2\\theta=1"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l2-05",
+    "level": 2,
+    "title": "Bất đẳng thức tam giác",
+    "target": "|a + b| \\leq |a| + |b|",
+    "answers": ["|a+b|\\le|a|+|b|"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l2-06",
+    "level": 2,
+    "title": "Quan hệ khác và xấp xỉ",
+    "target": "\\pi \\approx 3.14159 \\neq \\frac{22}{7}",
+    "answers": ["\\pi\\approx 3.14159\\ne\\frac{22}{7}"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l2-07",
+    "level": 2,
+    "title": "Ký hiệu ánh xạ",
+    "target": "f: \\mathbb{R} \\to \\mathbb{R}, x \\mapsto x^{2}",
+    "answers": ["f:\\mathbb{R}\\rightarrow\\mathbb{R},x\\mapsto x^2"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l2-08",
+    "level": 2,
+    "title": "Phép toán tập hợp",
+    "target": "x \\in A \\cap B \\subseteq A \\cup B",
+    "answers": ["x\\in A\\cap B\\subseteq A\\cup B"],
+    "difficulty": 2
+  },
+  {
+    "id": "t-l2-09",
+    "level": 2,
+    "title": "Luật De Morgan logic",
+    "target": "\\neg(P \\land Q) \\iff (\\neg P) \\lor (\\neg Q)",
+    "answers": ["\\lnot(P\\wedge Q)\\iff(\\lnot P)\\vee(\\lnot Q)"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l2-10",
+    "level": 2,
+    "title": "Lượng từ phổ quát và tồn tại",
+    "target": "\\forall x \\in \\mathbb{R}, \\exists y \\in \\mathbb{R} : y > x",
+    "answers": ["\\forall x\\in\\mathbb{R},\\exists y\\in\\mathbb{R}:y>x"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l2-11",
+    "level": 2,
+    "title": "Suy luận bắc cầu",
+    "target": "(P \\Rightarrow Q) \\land (Q \\Rightarrow R) \\Rightarrow (P \\Rightarrow R)",
+    "answers": ["(P\\Rightarrow Q)\\wedge(Q\\Rightarrow R)\\Rightarrow(P\\Rightarrow R)"],
+    "difficulty": 3
+  },
+  {
+    "id": "t-l2-12",
+    "level": 2,
+    "title": "Độ lệch chuẩn và trung bình",
+    "target": "z = \\frac{x - \\mu}{\\sigma}",
+    "answers": ["z=\\frac{x-\\mu}{\\sigma}"],
+    "difficulty": 2
+  }
+]

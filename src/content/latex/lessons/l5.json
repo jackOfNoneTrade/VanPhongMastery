@@ -1,0 +1,95 @@
+{
+  "level": 5,
+  "lessons": [
+    {
+      "id": "l5-geometry-spacing-font",
+      "level": 5,
+      "title": "Lề trang, giãn dòng và phông chữ đẹp",
+      "summary": "Tinh chỉnh bố cục trang với geometry, setspace, microtype và bộ font học thuật.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Mặc định `article` có lề khá rộng. Gói `geometry` cho phép đặt khổ giấy `a4paper` và lề chuẩn báo cáo (`margin=2.5cm`). Gói `setspace` điều chỉnh giãn dòng (`\\onehalfspacing` cho khóa luận/báo cáo).\n\nNên luôn nạp `microtype` để LaTeX tối ưu khoảng cách chữ và căn lề phải tinh tế hơn. Với pdfLaTeX có thể chọn `lmodern` hoặc `newtxtext,newtxmath` (kiểu Times); với XeLaTeX dùng `fontspec` để gọi trực tiếp phông hệ thống."
+        },
+        {
+          "type": "code",
+          "caption": "Preamble chuẩn cho báo cáo khổ A4 đọc dễ chịu",
+          "latex": "\\usepackage[a4paper, margin=2.5cm]{geometry}\n\\usepackage{setspace}\n\\onehalfspacing\n\\usepackage{lmodern}\n\\usepackage{microtype}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)",
+          "caption": "Công thức toán sắc nét đồng bộ với phông chữ tài liệu."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức Newton-Leibniz cho tích phân từ a đến b của f(x) dx.",
+          "starter": "\\int_{a}^{b} f(x)\\,dx = ",
+          "goalLatex": "\\int_{a}^{b} f(x)\\,dx = F(b) - F(a)",
+          "hint": "Điền F(b) - F(a) vào vế phải."
+        }
+      ]
+    },
+    {
+      "id": "l5-enumitem-booktabs",
+      "level": 5,
+      "title": "Danh sách enumitem và bảng học thuật booktabs",
+      "summary": "Tùy biến nhãn liệt kê với enumitem và kẻ bảng sạch theo chuẩn tạp chí bằng booktabs.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Gói `enumitem` giúp đổi kiểu đánh số nhanh ngay trên từng danh sách: `label=(\\alph*)`, `label=\\roman*.`, đồng thời thu gọn khoảng trống bằng `noitemsep`.\n\nVới bảng số liệu khoa học, tránh kẻ đường dọc `|` và không dùng nhiều `\\hline`. Hãy dùng gói `booktabs` với đúng 3 đường ngang có độ dày khác nhau: `\\toprule` (đầu bảng), `\\midrule` (dưới tiêu đề cột) và `\\bottomrule` (cuối bảng)."
+        },
+        {
+          "type": "code",
+          "caption": "Danh sách rút gọn và bảng chuẩn booktabs",
+          "latex": "\\usepackage{enumitem}\n\\usepackage{booktabs}\n\n\\begin{enumerate}[label=(\\alph*), noitemsep]\n  \\item Chuẩn hóa dữ liệu đầu vào.\n  \\item Đo thời gian chạy trung bình.\n\\end{enumerate}\n\n\\begin{table}[htbp]\n  \\centering\n  \\caption{So sánh độ chính xác theo mô hình}\n  \\label{tab:results}\n  \\begin{tabular}{lcc}\n    \\toprule\n    Mô hình & Độ chính xác (\\%) & Thời gian (ms) \\\\\n    \\midrule\n    Cơ sở   & 91.4 & 12.0 \\\\\n    Cải tiến & 95.8 & 14.2 \\\\\n    \\bottomrule\n  \\end{tabular}\n\\end{table}"
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+          "caption": "Trung bình mẫu thường báo cáo trong các bảng kết quả thực nghiệm."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Viết công thức trung bình mẫu x ngang bằng (1/n) tổng x_i từ i=1 đến n.",
+          "starter": "\\bar{x} = \\frac{1}{n}",
+          "goalLatex": "\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i",
+          "hint": "Thêm \\sum_{i=1}^{n} x_i ngay sau \\frac{1}{n}."
+        }
+      ]
+    },
+    {
+      "id": "l5-graphicx-hyperref-color",
+      "level": 5,
+      "title": "Hình ảnh graphicx, liên kết hyperref và màu xcolor",
+      "summary": "Chèn hình có chú thích, tạo liên kết nội bộ PDF và nhấn màu có tiết chế.",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Dùng gói `graphicx` và môi trường `figure` để chèn ảnh theo tỉ lệ chiều rộng dòng (`width=0.8\\linewidth`), luôn đặt `\\label` **sau** `\\caption`.\n\nGói `hyperref` biến mục lục, `\\ref`, `\\cite` và `\\url` thành liên kết bấm được trong PDF; nên nạp `hyperref` ở cuối preamble. Gói `xcolor` cung cấp `\\textcolor{tên-màu}{nội dung}` — hãy dùng màu trầm (`teal`, `blue`, `darkgray`) thay vì chói gắt."
+        },
+        {
+          "type": "code",
+          "caption": "Chèn hình ảnh, tô màu điểm nhấn và bật hyperref",
+          "latex": "\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage[colorlinks=true, linkcolor=blue, citecolor=teal]{hyperref}\n\n\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.75\\linewidth]{chart.png}\n  \\caption{Biểu đồ hội tụ theo vòng lặp.}\n  \\label{fig:conv}\n\\end{figure}\n\nXem Hình~\\ref{fig:conv} và \\textcolor{blue}{giá trị tối ưu}."
+        },
+        {
+          "type": "mathDemo",
+          "display": true,
+          "latex": "\\textcolor{blue}{y = mx + b}",
+          "caption": "Nhấn màu một thành phần trong công thức bằng \\textcolor."
+        },
+        {
+          "type": "tryIt",
+          "prompt": "Dùng \\textcolor{blue}{...} để tô màu xanh dương cho phương trình đường thẳng y = mx + b.",
+          "starter": "\\textcolor{blue}{}",
+          "goalLatex": "\\textcolor{blue}{y = mx + b}",
+          "hint": "Đặt y = mx + b vào trong cặp ngoặc nhọn thứ hai."
+        }
+      ]
+    }
+  ]
+}

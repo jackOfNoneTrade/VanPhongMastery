@@ -1,0 +1,37 @@
+[
+  {
+    "id": "lessons",
+    "label": "Học",
+    "activityType": "lesson",
+    "description": "Các bài học ngắn theo lộ trình giúp nắm vững cú pháp và cấu trúc tài liệu LaTeX.",
+    "implemented": true
+  },
+  {
+    "id": "flashcards",
+    "label": "Flashcard",
+    "activityType": "flashcard",
+    "description": "Ôn tập lệnh và ký hiệu LaTeX theo lịch lặp lại ngắt quãng để ghi nhớ dài hạn.",
+    "implemented": true
+  },
+  {
+    "id": "typing",
+    "label": "Gõ công thức",
+    "activityType": "typing",
+    "description": "Luyện tốc độ và độ chính xác khi gõ biểu thức toán học từ cơ bản đến nâng cao.",
+    "implemented": true
+  },
+  {
+    "id": "compiler",
+    "label": "Compiler",
+    "activityType": "compiler",
+    "description": "Không gian soạn thảo và xem kết quả hiển thị LaTeX trực tiếp để thực hành tự do.",
+    "implemented": false
+  },
+  {
+    "id": "challenges",
+    "label": "Thử thách",
+    "activityType": "challenge",
+    "description": "Các bài kiểm tra tổng hợp có giới hạn thời gian nhằm đánh giá mức độ thành thạo.",
+    "implemented": false
+  }
+]
